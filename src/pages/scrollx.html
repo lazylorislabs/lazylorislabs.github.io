@@ -1,0 +1,55 @@
+<header class="bar"><a href="/">Lazy Loris Labs</a>{{nav}}</header>
+<main class="work">
+  <div class="introduction">
+    <div class="title">
+      <h1>scrollX</h1>
+      <p>Plays the videos in your X feed full screen. The arrow keys or the mouse wheel take you to the next one.</p>
+      <div class="go">
+        <a class="button" href="https://chromewebstore.google.com/detail/bhckhanjjibaanhkhjldhkbgalapciaa">Add to Chrome</a>
+        <p>Free<span class="separator"> · </span><a href="#pro">Pro $8.99 lifetime</a></p>
+      </div>
+    </div>
+    <div class="demo">
+      <video id="clip" autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="/img/scrollx-poster.webp" src="/img/scrollx.mp4" aria-label="scrollX in use: moving to the next video, playing the tag rocket, marking a part and saving it as a GIF"></video>
+      <button id="toggle" class="playing" type="button" aria-controls="clip">Pause demo</button>
+    </div>
+  </div>
+  <section class="plans" id="pro" aria-label="Compare Free and Pro">
+    <table aria-label="scrollX plans">
+      <thead><tr><th scope="col">Free</th><th scope="col">Pro <small>$8.99 lifetime</small></th></tr></thead>
+      <tbody>
+        <tr><td>10 downloads a month</td><td>Unlimited downloads</td></tr>
+        <tr><td>Save videos and images</td><td>Also save clips as MP4 or GIF</td></tr>
+        <tr><td>Play 100 videos a day from tags</td><td>Play unlimited videos from tags</td></tr>
+        <tr><td>Block accounts and words</td><td>Also hide ads and skip watched videos</td></tr>
+      </tbody>
+    </table>
+    <div class="checkout">
+      <a class="button" href="https://collinglabs.gumroad.com/l/scrollx-pro?wanted=true">Add Pro to cart</a>
+      <p>Lifetime license. VAT is added at checkout where it applies.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="/scrollx/privacy.html">Privacy policy</a></p>
+  <p class="affiliation">Not affiliated with X Corp.</p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script>
+const clip = document.getElementById("clip"), toggle = document.getElementById("toggle");
+const label = () => {
+  toggle.textContent = clip.paused ? "Play demo" : "Pause demo";
+  toggle.classList.toggle("playing", !clip.paused);
+};
+const flip = () => { clip.paused ? clip.play().catch(label) : clip.pause(); };
+clip.addEventListener("play", label);
+clip.addEventListener("pause", label);
+clip.addEventListener("click", flip);
+toggle.addEventListener("click", flip);
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  clip.autoplay = false;
+  clip.pause();
+  label();
+} else clip.play().catch(label);
+</script>
