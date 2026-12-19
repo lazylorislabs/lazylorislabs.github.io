@@ -19,7 +19,7 @@
    "image": "implicit", "alt": "A white star of curved spikes that touch only at their points", "size": "right", "href": "/implicit-surfaces/"},
   {"slug": "magnets", "name": "Magnets", "for": "Blender",
    "text": "Magnets that bend meshes.",
-   "image": "magnets", "alt": "A row of flat black bars, beside the same row with its middle lifted into a hill", "size": "left"},
+   "image": "magnets", "alt": "A row of flat black bars, beside the same row with its middle lifted into a hill", "size": "left", "href": "/magnets/"},
   {"slug": "utilities", "name": "Utilities", "for": "Blender",
    "text": "Repairs meshes and cleans up materials.",
    "image": "twins", "alt": "A bevelled block with three missing panels, beside the same mesh with its faces repaired", "size": "right"},
