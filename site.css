@@ -7,25 +7,18 @@
 
 :root {
   color-scheme: light dark;
-  --page: #fff;
-  --den: #171516;
-  --ink: #171516;
-  --quiet: #6b6768;
+  --page: light-dark(#fff, #2a2728);
+  --den: light-dark(#171516, #0c0b0c);
+  --ink: light-dark(#171516, #efeceb);
+  --quiet: light-dark(#6b6768, #aca7a8);
+  --rule: light-dark(#d7d4d3, #4b4748);
   --edge: clamp(18px, 4vw, 64px);
   --gap: clamp(68px, 9vw, 132px);
-  --rule: #d7d4d3;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #2a2728;
-    --den: #0c0b0c;
-    --ink: #efeceb;
-    --quiet: #aca7a8;
-    --rule: #4b4748;
-  }
-  .den { overflow: clip; }
-}
+/* The choice made with the symbol in the menu (theme.js). */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; margin: 0; }
 
@@ -60,6 +53,10 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 .bar nav { display: flex; gap: 28px; }
 section[id], article[id] { scroll-margin-top: 48px; }
 
+.theme { display: inline-flex; align-items: center; justify-content: center; width: 36px; min-height: 36px; margin: 0 -9px 0 -9px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.theme svg { width: 18px; height: 18px; }
+.theme:hover svg { stroke-width: 2.6; }
+
 /* The loris sits in the dark, white in both modes. On the white page its body runs into the page; on the dark page it looks over the edge. */
 .den {
   --tall: min(41vw, 46svh, 620px);
@@ -67,6 +64,8 @@ section[id], article[id] { scroll-margin-top: 48px; }
   color: #fff;
   display: flow-root;
 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .den { overflow: clip; } }
+:root[data-theme="dark"] .den { overflow: clip; }
 .loris {
   height: var(--tall);
   width: auto;
@@ -235,9 +234,11 @@ footer .legal { margin-left: auto; order: 1; font-size: 14px; }
   .introduction { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 374px) {
-  .bar { flex-wrap: wrap; gap: 0 12px; }
-  .bar nav { gap: 18px; }
+@media (max-width: 480px) {
+  .bar { position: relative; flex-wrap: wrap; gap: 0 12px; }
+  .bar h1 { line-height: 36px; }
+  .bar nav { width: 100%; gap: 22px; }
+  .theme { position: absolute; top: 10px; right: var(--edge); margin: 0 -9px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

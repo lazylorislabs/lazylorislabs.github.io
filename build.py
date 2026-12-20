@@ -24,7 +24,8 @@ PAGES = [
     dict(src="impressum", out="impressum/index.html", path="/impressum/", kind="plain", theme="#ffffff", theme_dark="#2a2728",
          title="Impressum: Lazy Loris Labs", description="Impressum of Lazy Loris Labs.", noindex=True),
 ]
-HANDWRITTEN = ["scrollx/privacy.html", "snaptex/privacy.html"]
+# Pages written by hand, and whether their menu has the Gumroad cart.
+HANDWRITTEN = {"scrollx/privacy.html": True, "snaptex/privacy.html": True, "chess-battle/privacy.html": False}
 INK = 232
 
 
@@ -69,11 +70,11 @@ def picture(name, alt, eager):
 
 
 def stamp(page):
-    """The page with the addresses of the style sheet, the pictures and the demo video carrying a hash of their content, so browsers fetch them again after a change."""
+    """The page with the addresses of the style sheet, the script, the pictures and the demo video carrying a hash of their content, so browsers fetch them again after a change."""
     def versioned(found):
         version = hashlib.sha256((ROOT / found[1].lstrip("/")).read_bytes()).hexdigest()[:8]
         return f'"{found[1]}?v={version}"'
-    return re.sub(r'"(/site\.css|/img/[\w-]+\.(?:mp4|webp))(?:\?v=\w+)?"', versioned, page)
+    return re.sub(r'"(/site\.css|/theme\.js|/img/[\w-]+\.(?:mp4|webp))(?:\?v=\w+)?"', versioned, page)
 
 
 def formula():
@@ -123,9 +124,11 @@ def main():
         out.parent.mkdir(exist_ok=True)
         out.write_text(stamp(fill(shell, meta | {"robots": robots, "body": body.strip()})), encoding="utf-8", newline="\n")
         print(page["out"], out.stat().st_size)
-    for name in HANDWRITTEN:
+    for name, cart in HANDWRITTEN.items():
+        nav = parts["nav"] if cart else re.sub(r'<a [^>]*>Cart</a>', "", parts["nav"])
         page = ROOT / name
-        page.write_text(stamp(page.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        text = re.sub(r'<nav aria-label="Main">.*?</nav>', lambda _: nav, page.read_text(encoding="utf-8"), flags=re.S)
+        page.write_text(stamp(text), encoding="utf-8", newline="\n")
 
 
 main()
