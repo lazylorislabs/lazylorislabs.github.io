@@ -9,7 +9,6 @@
   color-scheme: light dark;
   --page: #fff;
   --den: #171516;
-  --eyes: #fff;
   --ink: #171516;
   --quiet: #6b6768;
   --edge: clamp(18px, 4vw, 64px);
@@ -21,11 +20,11 @@
   :root {
     --page: #2a2728;
     --den: #0c0b0c;
-    --eyes: #efeceb;
     --ink: #efeceb;
     --quiet: #aca7a8;
     --rule: #4b4748;
   }
+  .den { overflow: clip; }
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -61,7 +60,7 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 .bar nav { display: flex; gap: 28px; }
 section[id], article[id] { scroll-margin-top: 48px; }
 
-/* The loris sits in the dark; its body has the colour of the page and runs into it. On the dark page only the eyes are light. */
+/* The loris sits in the dark, white in both modes. On the white page its body runs into the page; on the dark page it looks over the edge. */
 .den {
   --tall: min(41vw, 46svh, 620px);
   background: var(--den);
@@ -73,10 +72,9 @@ section[id], article[id] { scroll-margin-top: 48px; }
   width: auto;
   max-width: 100%;
   margin: 24px auto -2px;
-  fill: var(--page);
+  fill: #fff;
 }
-.awake path, .asleep path { fill: var(--eyes); }
-.loris .shade { fill: var(--den); transform: scaleY(0); }
+.shade { fill: var(--den); transform: scaleY(0); }
 .awake .shade { animation: shade 9s 2.5s infinite; }
 .awake .lid { animation: lid 9s 2.5s infinite; }
 .asleep .shade { transform: none; }
