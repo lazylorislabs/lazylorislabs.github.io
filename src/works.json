@@ -18,7 +18,7 @@
    "text": "Turns an equation into a surface.",
    "image": "implicit", "alt": "A white star of curved spikes that touch only at their points", "size": "right", "href": "/implicit-surfaces/"},
   {"slug": "motion-doctor", "name": "Motion Doctor", "for": "Blender",
-   "text": "Finds and repairs errors in character animation.",
+   "text": "Repairs sliding feet, jitter and sudden jumps in motion capture.",
    "image": "motion-doctor", "alt": "A walking robot whose hand leaves a jagged trail, beside the same robot with a smoother trail", "size": "wide", "href": "/motion-doctor/"},
   {"slug": "magnets", "name": "Magnets", "for": "Blender",
    "text": "Magnets that bend meshes.",
