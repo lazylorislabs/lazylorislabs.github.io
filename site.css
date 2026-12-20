@@ -6,6 +6,10 @@
 }
 
 :root {
+  color-scheme: light dark;
+  --page: #fff;
+  --den: #171516;
+  --eyes: #fff;
   --ink: #171516;
   --quiet: #6b6768;
   --edge: clamp(18px, 4vw, 64px);
@@ -13,12 +17,23 @@
   --rule: #d7d4d3;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #2a2728;
+    --den: #0c0b0c;
+    --eyes: #efeceb;
+    --ink: #efeceb;
+    --quiet: #aca7a8;
+    --rule: #4b4748;
+  }
+}
+
 * { box-sizing: border-box; margin: 0; }
 
 html { -webkit-text-size-adjust: 100%; }
 
 body {
-  background: #fff;
+  background: var(--page);
   color: var(--ink);
   font: 400 17px/1.5 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -46,10 +61,10 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 .bar nav { display: flex; gap: 28px; }
 section[id], article[id] { scroll-margin-top: 48px; }
 
-/* The loris sits in the dark; its white body runs into the white page. */
+/* The loris sits in the dark; its body has the colour of the page and runs into it. On the dark page only the eyes are light. */
 .den {
   --tall: min(41vw, 46svh, 620px);
-  background: var(--ink);
+  background: var(--den);
   color: #fff;
   display: flow-root;
 }
@@ -58,9 +73,10 @@ section[id], article[id] { scroll-margin-top: 48px; }
   width: auto;
   max-width: 100%;
   margin: 24px auto -2px;
-  fill: #fff;
+  fill: var(--page);
 }
-.shade { fill: var(--ink); transform: scaleY(0); }
+.awake path, .asleep path { fill: var(--eyes); }
+.loris .shade { fill: var(--den); transform: scaleY(0); }
 .awake .shade { animation: shade 9s 2.5s infinite; }
 .awake .lid { animation: lid 9s 2.5s infinite; }
 .asleep .shade { transform: none; }
@@ -153,10 +169,10 @@ footer {
   .go p a { display: block; }
   .go .separator { display: none; }
 }
-.button { display: inline-block; padding: 12px 22px; background: var(--ink); color: #fff; text-decoration: none; font-size: 17px; }
-.button:hover { background: #000; text-decoration: underline; }
+.button { display: inline-block; padding: 12px 22px; background: var(--ink); color: var(--page); text-decoration: none; font-size: 17px; }
+.button:hover { text-decoration: underline; }
 .button:focus-visible { outline-color: var(--ink); }
-.work video { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); cursor: pointer; }
+.work video { width: 100%; aspect-ratio: 16 / 9; background: var(--den); cursor: pointer; }
 .work button {
   display: inline-flex;
   min-width: 8em;

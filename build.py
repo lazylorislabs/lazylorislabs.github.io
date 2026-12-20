@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 
 PAGES = [
-    dict(src="home", out="index.html", path="/", kind="home", theme="#171516", title="Lazy Loris Labs",
+    dict(src="home", out="index.html", path="/", kind="home", theme="#171516", theme_dark="#0c0b0c", title="Lazy Loris Labs",
          description="Tools for Blender, and scrollX and SnapTeX for Chrome."),
-    dict(src="scrollx", out="scrollx/index.html", path="/scrollx/", kind="plain", theme="#ffffff",
+    dict(src="scrollx", out="scrollx/index.html", path="/scrollx/", kind="plain", theme="#ffffff", theme_dark="#2a2728",
          title="scrollX: full-screen video player for X",
          description="Plays the videos in your X feed full screen."),
-    dict(src="impressum", out="impressum/index.html", path="/impressum/", kind="plain", theme="#ffffff",
+    dict(src="impressum", out="impressum/index.html", path="/impressum/", kind="plain", theme="#ffffff", theme_dark="#2a2728",
          title="Impressum: Lazy Loris Labs", description="Impressum of Lazy Loris Labs.", noindex=True),
 ]
 HANDWRITTEN = ["scrollx/privacy.html", "snaptex/privacy.html"]
@@ -52,7 +52,7 @@ def loris():
 def picture(name, alt, eager):
     """The picture, moved so that the object it shows, not the empty white around it, sits on the column's edges.
 
-    --l and --b are the white left of and below everything darker than INK, in percent of the picture's width.
+    NAME-dark.webp, if there is one, is shown on the dark page. --l and --b are the white left of and below everything darker than INK, in percent of the picture's width.
     """
     im = Image.open(ROOT / f"img/{name}.webp").convert("RGBA")
     w, h = im.size
@@ -62,20 +62,24 @@ def picture(name, alt, eager):
     inset = "".join(f"--{key}:{100 * px / w:.2f};" for key, px in (("l", left), ("b", h - bottom)) if px)
     style = f' style="{inset}"' if inset else ""
     load = "" if eager else ' loading="lazy"'
-    return f'<img src="/img/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}"{style}{load}>'
+    image = f'<img src="/img/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}"{style}{load}>'
+    if not (ROOT / f"img/{name}-dark.webp").exists():
+        return image
+    return f'<picture><source srcset="/img/{name}-dark.webp" media="(prefers-color-scheme: dark)">{image}</picture>'
 
 
 def stamp(page):
-    """The page with the addresses of the style sheet and the demo video carrying a hash of their content, so browsers fetch them again after a change."""
+    """The page with the addresses of the style sheet, the pictures and the demo video carrying a hash of their content, so browsers fetch them again after a change."""
     def versioned(found):
         version = hashlib.sha256((ROOT / found[1].lstrip("/")).read_bytes()).hexdigest()[:8]
         return f'"{found[1]}?v={version}"'
-    return re.sub(r'"(/site\.css|/img/scrollx\.mp4|/img/scrollx-poster\.webp)(?:\?v=\w+)?"', versioned, page)
+    return re.sub(r'"(/site\.css|/img/[\w-]+\.(?:mp4|webp))(?:\?v=\w+)?"', versioned, page)
 
 
 def formula():
     svg = (SRC / "formula.svg").read_text()
     svg = svg[svg.index("<svg"):].replace("<svg ", '<svg role="img" aria-label="Parseval\'s theorem, selected with SnapTeX" ', 1)
+    svg = svg.replace("rgb(0%, 0%, 0%)", "currentColor")
     code = r"\int_{-\infty}^{\infty} |f(t)|^2\,dt = \frac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,d\omega"
     return f'<div class="snip"><div class="box">{svg}</div><code>{html.escape(code)}</code></div>'
 

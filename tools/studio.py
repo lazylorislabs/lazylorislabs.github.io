@@ -1,9 +1,10 @@
 """Renders one object per Blender tool in the same light, cut out with its shadow on a transparent ground.
 
-    blender -b --factory-startup --python tools/studio.py -- SUBJECT OUT.png [--samples 256] [--scale 100]
+    blender -b --factory-startup --python tools/studio.py -- SUBJECT OUT.png [--samples 256] [--scale 100] [--dark 1] [--models FOLDER]
 
 Each subject is built with the extension it stands for. The stage (floor, lights, camera) is sized from
-the subject's centre, radius and floor height, so every picture has the same light.
+the subject's centre, radius and floor height, so every picture has the same light. With --dark 1 the dark
+objects are light, for the dark page.
 """
 
 import importlib.util
@@ -13,7 +14,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 PLUGINS = pathlib.Path(__file__).resolve().parents[3]
 ARGV = sys.argv[sys.argv.index("--") + 1:]
@@ -21,6 +22,9 @@ ARGV = sys.argv[sys.argv.index("--") + 1:]
 
 def option(name, default):
     return type(default)(ARGV[ARGV.index(name) + 1]) if name in ARGV else default
+
+
+DARK = option("--dark", 0)
 
 
 def extension(folder, *args):
@@ -72,8 +76,8 @@ def fur():
                      "Radius": 0.0018, "Clump": 0.35, "Clump Distance": 0.03, "Noise": 0.35,
                      "Noise Distance": 0.012, "Viewport Amount": 1.0}.items():
         fz.nodes.set_input(mod, key, val)
-    demo.fur_colour(hair, (0.012, 0.012, 0.012))
-    demo.skin(ball, (0.03, 0.03, 0.03))
+    demo.fur_colour(hair, (0.14 if DARK else 0.012,) * 3)
+    demo.skin(ball, (0.12 if DARK else 0.03,) * 3)
     return dict(centre=(0, 0, 1.0), radius=1.12, floor=-0.08, size=(2000, 1600), elev=8, fill=0.5)
 
 
@@ -86,7 +90,7 @@ def magnets():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ctx = bpy.context
     coll = core.magnet_collection(ctx.scene)
-    black = material("Bars", 0.03, 0.35)
+    tone = material("Bars", 0.22 if DARK else 0.03, 0.35)
     count, length, pitch, depth, thick = 13, 3.4, 0.262, 0.17, 0.09
     bm = bmesh.new()
     for row in range(count):
@@ -103,7 +107,7 @@ def magnets():
         ob = bpy.data.objects.new("Bars", mesh.copy())
         ctx.scene.collection.objects.link(ob)
         ob.location.x = x
-        only_material(ob, black)
+        only_material(ob, tone)
         bars.append(ob)
     lift = core.create_magnet(ctx, "Directional", location=(1.95, 0, 0), strength=1.15, radius=1.55)
     assert core.magnet_modifier(lift)
@@ -206,60 +210,56 @@ def growth():
                 size=(2000, 1600), elev=10, fill=0.5)
 
 
-def spider():
-    extension("auto-rigging")
-    import shapes
-    from auto_rigging import locomotion, rig
+LINE = ("arabian-horse:0.1:1.0:-60:2.5", "wolf:-2.15:0.1:-40:1.8", "grizzly-bear:2.4:0.4:-55:2.3",
+        "crab:-0.75:-1.75:-25:1.15", "giant-forest-spider:1.35:-1.65:-30:1.7")
+
+
+def animals(view="skin"):
+    """Five rigged animals in mid-step. MODELS is the folder of CC0 models that auto-rigging/extension/tools/animals.py reads."""
+    sys.path.insert(0, str(PLUGINS / "auto-rigging/extension/tools"))
+    import animals as tool
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    ob = shapes.spider(resolution=0.03)
-    ink = material("Ink", 0.045, 0.42)
-    only_material(ob, ink)
-    for p in ob.data.polygons:
-        p.use_smooth = True
-    arm, _ = rig.auto_rig(bpy.context, ob, resolution=160)
-    arm.rotation_euler.z += math.radians(-28)
-    locomotion.add_gait(bpy.context, arm, gait="ALTERNATING", period=24, stride=0.95, lift=0.38, duty=0.5)
-    sc = bpy.context.scene
-    sc.frame_set(4)
-    deps = bpy.context.evaluated_depsgraph_get()
-    ev = ob.evaluated_get(deps)
-    mesh = bpy.data.meshes.new_from_object(ev)
-    mesh.transform(ev.matrix_world)
-    shell = bpy.data.objects.new("Rigged pose", mesh)
-    sc.collection.objects.link(shell)
-    veil = material("Tracing shell", 0.38)
-    veil.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.12
-    only_material(shell, veil)
-    shell.location.x = -2.7
-    posed_arm = arm.evaluated_get(deps)
-    vertices, faces = [], []
-    for bone in posed_arm.pose.bones:
-        if not bone.bone.use_deform:
-            continue
-        head, tail = (posed_arm.matrix_world @ p for p in (bone.head, bone.tail))
-        axis = tail - head
-        if axis.length < 1e-6:
-            continue
-        u = axis.orthogonal().normalized() * min(0.10, axis.length * 0.15)
-        v = axis.normalized().cross(u)
-        shoulder = head + axis * 0.25
-        i = len(vertices)
-        vertices.extend((head, tail, shoulder + u, shoulder + v, shoulder - u, shoulder - v))
-        for j in range(4):
-            a, b = i + 2 + j, i + 2 + (j + 1) % 4
-            faces.extend(((i, b, a), (i + 1, a, b)))
-    bones = bpy.data.meshes.new("Posed deform bones")
-    bones.from_pydata(vertices, [], faces)
-    skeleton = bpy.data.objects.new("Skeleton", bones)
-    sc.collection.objects.link(skeleton)
-    skeleton.location.x = shell.location.x
-    only_material(skeleton, ink)
-    sc.frame_set(16)
-    arm.location.x += 2.7
-    bpy.context.view_layer.update()
-    ev = ob.evaluated_get(deps)
-    floor_z = min(min(v.co.z for v in mesh.vertices), min((ev.matrix_world @ v.co).z for v in ev.data.vertices))
-    return dict(centre=(0, 0, 0.9), radius=5.4, floor=floor_z, size=(2400, 1100), elev=30, fill=0.83)
+    tool._load.load()
+    bone = material("Bone", 0.75 if DARK else 0.03, 0.4)
+    for spec in LINE:
+        tool.animal(pathlib.Path(option("--models", "")), spec, True, view)
+    if view == "bones":
+        for ob in bpy.data.objects:
+            if ob.parent_type == "BONE":
+                only_material(ob, bone)
+    bpy.context.scene.frame_set(9)
+    return dict(centre=(0.05, 0, 0.95), radius=2.95, floor=0.0, size=(2400, 1200), elev=10.6, fill=0.85, bare=view == "bones")
+
+
+def bones():
+    return animals("bones")
+
+
+def robot():
+    """The same noisy walk before and after Fix All, with the path of one hand and one foot."""
+    repo = PLUGINS / "motion-suite/repo"
+    sys.path.insert(0, str(repo / "motion_doctor/tools"))
+    import showcase
+    end, start = 55 * showcase.RATE, 3 * showcase.RATE
+    ctx = bpy.context
+    for x, motion in zip((-2.05, 0.75), showcase.recorded()):
+        old = set(bpy.data.objects)
+        showcase.Robot(motion, (0.05, 0.05, 0.05)).pose(end)
+        for points in showcase.paths(motion):
+            showcase.trail(points[start:end + 1], (0.8,) * 3 if DARK else (0.03,) * 3, 0.011)
+        figure = bpy.data.objects.new("Figure", None)
+        ctx.scene.collection.objects.link(figure)
+        y = float(showcase.hips(motion)[end])
+        figure.matrix_world = (Matrix.Translation((x, 0, 0)) @ Matrix.Rotation(math.radians(-68), 4, "Z")
+                               @ Matrix.Translation((0, 0.45 - y, 0)))
+        for ob in set(bpy.data.objects) - old - {figure}:
+            if ob.parent is None:
+                world = ob.matrix_world.copy()
+                ob.parent = figure
+                ob.matrix_basis = world
+            if ob.type in {"MESH", "CURVE"}:
+                only_material(ob, material("Part", sum(ob.color[:3]) / 3, 0.45))
+    return dict(centre=(0, 0, 0.85), radius=2.75, light=2.0, floor=0.0, size=(2800, 1300), elev=9, fill=0.9)
 
 
 def twins():
@@ -301,7 +301,7 @@ def twins():
                 size=(2400, 1280), elev=18, fill=0.80)
 
 
-SUBJECTS = dict(fur=fur, magnets=magnets, morph=morph, gyroid=gyroid, growth=growth, spider=spider, twins=twins)
+SUBJECTS = dict(fur=fur, magnets=magnets, morph=morph, gyroid=gyroid, growth=growth, animals=animals, bones=bones, robot=robot, twins=twins)
 
 
 def floor(height, r):
@@ -324,7 +324,8 @@ def stage(s):
     sc = bpy.context.scene
     c, r = Vector(s["centre"]), s["radius"]
     lr = s.get("light", min(r, 3.0))
-    floor(s["floor"], lr)
+    if not s.get("bare"):
+        floor(s["floor"], lr)
     area("Window", c + Vector((-3.0, -2.6, 5.4)) * lr, c, 760 * lr * lr, 3.4 * lr)
     area("Fill", c + Vector((5, -4.0, 2.0)) * lr, c, 130 * lr * lr, 5 * lr)
     sc.world = bpy.data.worlds.new("World")
