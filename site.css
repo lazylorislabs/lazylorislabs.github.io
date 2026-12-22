@@ -203,8 +203,15 @@ footer .legal { margin-left: auto; order: 1; font-size: 14px; }
 .text h1 + p { color: var(--quiet); }
 .text a { overflow-wrap: anywhere; }
 
-/* Side by side, the two pictures share one row and the two captions the next. */
+/* --ratio: width of the picture over its height (build.py); it limits how tall a wide picture gets.
+   Side by side, the two pictures share one row and the two captions the next. */
 @media (min-width: 721px) {
+  .home { --gap: clamp(60px, 6vw, 96px); }
+  .home .den { --tall: min(30vw, 34svh, 400px); }
+  .home .night { --tall: min(26vw, 300px); }
+  .home main { width: min(calc(100% - var(--edge) * 2), 960px); }
+  .home .wide .art { max-width: calc(340px * var(--ratio, 99)); }
+  #blender .right { padding-top: clamp(40px, 5vw, 80px); }
   #chrome { align-items: stretch; row-gap: 0; }
   #chrome article, #chrome .product { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
   #chrome .snip { display: flex; flex-direction: column; height: 100%; }

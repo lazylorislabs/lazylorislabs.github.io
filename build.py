@@ -92,6 +92,14 @@ def tool_index(items):
             f'<nav aria-label="Blender tools"><ul>{links}</ul></nav></details></div>')
 
 
+def ratio(item):
+    """The picture's width over its height, for the height limit of wide pictures in site.css."""
+    if "image" not in item:
+        return ""
+    w, h = Image.open(ROOT / f'img/{item["image"]}.webp').size
+    return f' style="--ratio:{w / h:.3f}"'
+
+
 def work(item, eager):
     art = formula() if item.get("figure") == "formula" else picture(item["image"], item["alt"], eager)
     name = html.escape(item["name"])
@@ -99,7 +107,7 @@ def work(item, eager):
     line = ", ".join(notes)
     status = f'<p class="status">{line[0].upper()}{line[1:]}</p>' if line else ""
     more = f'<span class="product-link">View {name} <span aria-hidden="true">→</span></span>' if "href" in item else ""
-    content = (f'<div class="art">{art}</div><div class="caption"><div><h2>{name}</h2>'
+    content = (f'<div class="art"{ratio(item)}>{art}</div><div class="caption"><div><h2>{name}</h2>'
                f'<p>{html.escape(item["text"])}</p>{status}{more}</div></div>')
     if "href" in item:
         content = f'<a class="product" href="{item["href"]}" aria-label="View {name}">{content}</a>'
