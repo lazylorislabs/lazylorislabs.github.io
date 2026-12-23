@@ -1,0 +1,37 @@
+{
+ "name": "Tile Anything for Blender",
+ "price": 15.0,
+ "currency": "USD",
+ "summary": "Cover a mesh with individual solid tiles: squares, triangles, hexagons, Penrose rhombs, wallpaper patterns and hats.",
+ "description": "<p>Turn the surface of a model into a mosaic of solid tiles. Select a mesh, open the Tiles sidebar and click Create tiles; the tiles appear as a separate object, with joint width, flatness, material, thickness and bevel as live controls.</p><ul>\n<li>Square, triangular and hexagonal grids, which end cleanly along open edges and creases.</li>\n<li>Smaller tiles on legs, tails and other thin parts, chosen automatically.</li>\n<li>Penrose rhombs with field order 5 or 10.</li>\n<li>All 17 wallpaper symmetry groups.</li>\n<li>Hats, the 2023 aperiodic monotile, with their mirror images, on closed models. This option is experimental: small filler pieces close the gaps, and the sidebar reports how many there are.</li>\n<li>Irregular points can be moved with Blender's transform tools before you solve again.</li>\n<li>Five materials are included; replace them with your own.</li>\n</ul><p>The solver works on the mesh itself, so no UV map is needed, and the layout follows the object's transforms. When the surface changes shape, solve again.</p><p>On curved surfaces the tiles bend with the surface, and where two surfaces lie close together or the mesh bends tightly, tiles can fold or overlap. The four wallpaper groups without rotations are laid out in separate charts.</p><p>Includes the extension zip and an <a href=\"/tile-anything/guide.pdf\">illustrated 21-page user guide (PDF)</a>. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "3bf59c86c0c726bba58ce079cdcb18cb",
+   "file": "3bf59c86.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "d40e51a726afe5605f5f18acb39a6739",
+   "file": "d40e51a7.mp4",
+   "video": true,
+   "width": 1152,
+   "height": 720
+  },
+  {
+   "id": "88a723965abe3ba8fe89dd5aace331d4",
+   "file": "88a72396.webp",
+   "video": false,
+   "width": 1280,
+   "height": 583
+  },
+  {
+   "id": "10b2a825b58f21b3e9fdf2fa182b7e11",
+   "file": "10b2a825.webp",
+   "video": false,
+   "width": 1280,
+   "height": 388
+  }
+ ]
+}

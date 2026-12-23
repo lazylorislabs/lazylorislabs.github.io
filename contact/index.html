@@ -3,23 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact: foot locking and hand contacts for Blender</title>
+<meta name="description" content="Blender add-on that locks feet to the ground and hands to props in baked character animation and motion capture, on flat floors and on stairs.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/contact">
-<title>Contact</title>
-<meta name="description" content="Keeps feet planted and hands on props in character animation. For Blender 4.2 or later.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/contact/">
+<meta property="og:title" content="Contact: foot locking and hand contacts for Blender">
+<meta property="og:description" content="Blender add-on that locks feet to the ground and hands to props in baked character animation and motion capture, on flat floors and on stairs.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact">
-<meta property="og:description" content="Keeps feet planted and hands on props in character animation. For Blender 4.2 or later.">
 <meta property="og:url" content="https://lazylorislabs.com/contact/">
 <meta property="og:image" content="https://lazylorislabs.com/contact/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/contact">Contact on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Contact</h1>
+      <p>Foot locking for Blender: keeps feet planted and hands on props in character animation.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/contact?wanted=true">Add to cart</a>
+        <p>$14.99<span class="separator"> · </span><a href="/contact/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/contact/media/92453347.webp?v=544576c6"><img src="/contact/media/92453347.webp?v=544576c6" width="1280" height="800" alt="Legs climbing stairs: the shoes cut into the steps before and stand on them after" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Contact corrects feet that slide and hands that drift from what they hold. It needs a baked skeleton, in which every bone carries its own keys, as in imported motion capture. A rig driven by constraints or IK has to be baked to a plain skeleton first, and the guide shows how. Characters generated from Rigify's Basic Human and Human meta-rigs work after a bake with the default settings.</p><p>Select the armature and click Fix Foot Sliding. Contact finds the frames in which a foot is planted, locks the heel, ball or toe that carries the weight and solves the leg. On a rig with a toe bone the toes bend while the heel lifts. The result is a new action, and Revert returns to the original.</p><ul>
+<li>Fix Foot Sliding holds each plant on a flat floor. A foot can turn on its heel or ball.</li>
+<li>Adapt to Terrain places the steps of a walk on a mesh such as stairs or a ramp and tilts each foot with the surface.</li>
+<li>Snap to Ground keeps the soles at floor height for the whole clip.</li>
+<li>Add Contact holds a hand on a moving prop, on a face of a deforming mesh or on a bone of another character.</li>
+<li>Every contact is an interval with a first and last frame, a strength and a blend. You can edit it in the panel or drag it in the Timeline.</li>
+</ul><p>Contact locks points on a bone, so other parts of a mesh can still pass through a surface. It does not smooth noisy motion. Corrected bones get a key on every frame, and the action has to be edited outside the NLA. Fast slides and turns can be taken for plants, so check the intervals before you bake.</p><p>Includes the extension zip and an <a href="/contact/guide.pdf">illustrated 18-page user guide (PDF)</a>. Blender 4.2 or later, tested on Windows and on macOS with Apple silicon; Linux has not been tested. GNU General Public License, version 3 or later.</p><p>The guide uses a motion capture walk. The data used in this project was obtained from <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217.</p>
+
+
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/contact/media/18237e04.webp?v=c855b33c" src="/contact/media/18237e04.mp4?v=6e8bb4d2" aria-label="A shoe turning on its toe, before and after"></video><a href="/contact/media/4a604ea6.webp?v=a6f87d6f"><img src="/contact/media/4a604ea6.webp?v=a6f87d6f" width="1280" height="720" alt="The toe drifts off its mark before and stays on it after" loading="lazy"></a><a href="/contact/media/99377a87.webp?v=5b9da1c0"><img src="/contact/media/99377a87.webp?v=5b9da1c0" width="1280" height="720" alt="Legs on a staircase before and after" loading="lazy"></a><a href="/contact/media/7e956f63.webp?v=28a5e2ae"><img src="/contact/media/7e956f63.webp?v=28a5e2ae" width="1280" height="720" alt="A figure carrying a box: the hands float beside it before and hold it after" loading="lazy"></a><a href="/contact/media/444ed581.webp?v=c990e4ae"><img src="/contact/media/444ed581.webp?v=c990e4ae" width="1280" height="640" alt="The Contact panel with the locks of a walk on stairs" loading="lazy"></a><a href="/contact/media/37f02b66.webp?v=1ce4ee79"><img src="/contact/media/37f02b66.webp?v=1ce4ee79" width="1280" height="640" alt="A foot lock on a turning shoe in Blender" loading="lazy"></a><a href="/contact/media/60f225b0.webp?v=51ab70a4"><img src="/contact/media/60f225b0.webp?v=51ab70a4" width="1280" height="640" alt="A hand locked to a box in Blender" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/motion-doctor/">Motion Doctor for Blender</a>, $19.99<p>Finds errors in character animation, repairs them and reduces keys.</p></li><li><a href="/auto-rig-creatures/">Auto Rig Creatures for Blender</a>, $24.99<p>Skeleton, skin weights and walk cycles for animal and creature meshes. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/contact">Contact on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Contact", "description": "Blender add-on that locks feet to the ground and hands to props in baked character animation and motion capture, on flat floors and on stairs.", "url": "https://lazylorislabs.com/contact/", "image": "https://lazylorislabs.com/contact/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/contact/"}}</script>
 </body>
 </html>

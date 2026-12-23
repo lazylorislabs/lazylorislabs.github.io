@@ -1,0 +1,37 @@
+{
+ "name": "Lazy Loris Last Look: asset checker for game export",
+ "price": 14.99,
+ "currency": "USD",
+ "summary": "Checks game assets before export, repairs some defects and writes a report. Blender 4.2 to 5.3.",
+ "description": "<p>A flipped face, a missing texture or a scale that was never applied often shows up only in the engine. Last Look checks your scene before you export, takes you to each problem and writes a report you can hand on.</p><h3>Check the scene</h3><ul>\n<li>68 rules in seven groups: geometry, transforms, UVs, materials and textures, rigging and animation, export names, and performance budgets.</li>\n<li>Nine profiles: desktop, mobile, VR, Unity, Unreal Engine, Godot, glTF, FBX and your own studio rules.</li>\n<li>Check the selection, a collection or the whole scene.</li>\n<li>Switch rules off, change their limits and save the result as a preset you can share as a file.</li>\n</ul><h3>Go to each problem</h3><ul>\n<li>Every finding names the object, says what can go wrong and how serious it is.</li>\n<li>One click selects the faces, edges or vertices in Edit Mode.</li>\n</ul><h3>What it repairs by itself</h3><ul>\n<li>Fix Safe Issues removes empty material slots at the end of the list.</li>\n<li>After a preview that you confirm, it also removes stray vertices, loose edges and unused material slots, and turns inward faces outward.</li>\n<li>Everything else is reported for you to decide: open edges, overlapping UVs, unapplied scale, missing textures, weights and budgets among them.</li>\n</ul><h3>Reports</h3><ul>\n<li>Saves an HTML page for people or a JSON file for your tools.</li>\n<li>Runs without a window from the command line, with an exit code that a build script can read.</li>\n</ul><h3>Limits</h3><ul>\n<li>Repairs work on meshes without modifiers, custom normals, vertex groups, animation, shape keys or shared mesh data. Other meshes are checked and left as they are.</li>\n<li>Last Look reads the mesh without its modifiers. Apply them on a copy to check the result.</li>\n<li>Imported models often have their vertices split along texture seams. Last Look reports these seams as open edges until you merge the vertices by distance.</li>\n<li>It checks what is open in Blender. It does not read a folder of FBX or glTF files.</li>\n<li>The engine profiles hold limits and naming rules for Unity, Unreal Engine and Godot. Last Look does not start an engine or test the import there.</li>\n<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>\n<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension for Windows, <code>lazy_loris_last_look-1.0.0-windows-x64.zip</code>.</li>\n<li>The extension for macOS, <code>lazy_loris_last_look-1.0.0-macos-arm64.zip</code>.</li>\n<li>An <a href=\"/lazy-loris-last-look/guide.pdf\">illustrated 13-page user guide (PDF)</a>.</li>\n<li>The source code, <code>lazy_loris_last_look-1.0.0-source.zip</code>.</li>\n</ul><p>Last Look is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href=\"https://polyhaven.com/\">Poly Haven</a>, licence CC0 1.0, and are not included: Treasure Chest by Rico Cilliers, Wine Barrel 01 and Wooden Crate 01 by James Ray Cock, Fire Hydrant by Gonçalo Felício.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "db6b3ec6217bd7c538a1430884455574",
+   "file": "db6b3ec6.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "288eab0ab19e6a37f3835b08d01a2b05",
+   "file": "288eab0a.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "fefc64de49644703889bab716c569cc8",
+   "file": "fefc64de.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "755a5781208fc51ee21e4f1448487e87",
+   "file": "755a5781.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

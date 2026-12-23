@@ -2,7 +2,7 @@
 
     python build.py
 
-src/works.json lists what the home page shows, in order, grouped by "for"; an entry with "href" is out, the others are not yet released. Each entry in PAGES is one page.
+src/works.json lists what the home page shows, in order, grouped by "for"; an entry with "href" is out, the others are not yet released. Each entry in PAGES is one page; each entry in src/seo.json is one product page, with its texts, price and pictures from src/products/ (tools/gumroad.py). sitemap.xml lists every page without noindex.
 """
 import hashlib
 import html
@@ -16,17 +16,19 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 
 PAGES = [
-    dict(src="home", out="index.html", path="/", kind="home", theme="#171516", theme_dark="#0c0b0c", title="Lazy Loris Labs",
-         description="Tools for Blender, and scrollX and SnapTeX for Chrome."),
+    dict(src="home", out="index.html", path="/", kind="home", theme="#171516", theme_dark="#0c0b0c", title="Lazy Loris Labs: Blender add-ons for animation and game assets",
+         description="Blender add-ons for rigging animals, motion capture cleanup, game assets, fur and morphing. And scrollX, a full-screen video player for X in Chrome."),
     dict(src="scrollx", out="scrollx/index.html", path="/scrollx/", kind="plain", theme="#ffffff", theme_dark="#2a2728",
          title="scrollX: full-screen video player for X",
-         description="Plays the videos in your X feed full screen."),
+         description="Chrome extension that plays the videos in your X (Twitter) feed full screen, one after the other, and saves videos, images and clips as MP4 or GIF."),
     dict(src="impressum", out="impressum/index.html", path="/impressum/", kind="plain", theme="#ffffff", theme_dark="#2a2728",
          title="Impressum: Lazy Loris Labs", description="Impressum of Lazy Loris Labs.", noindex=True),
 ]
 # Pages written by hand, and whether their menu has the Gumroad cart.
 HANDWRITTEN = {"scrollx/privacy.html": True, "snaptex/privacy.html": True, "chess-battle/privacy.html": False}
 INK = 232
+SITE = "https://lazylorislabs.com"
+SHOP = "https://lazylorislabs.gumroad.com/l/"
 
 
 def fill(template, values):
@@ -74,7 +76,7 @@ def stamp(page):
     def versioned(found):
         version = hashlib.sha256((ROOT / found[1].lstrip("/")).read_bytes()).hexdigest()[:8]
         return f'"{found[1]}?v={version}"'
-    return re.sub(r'"(/site\.css|/theme\.js|/img/[\w-]+\.(?:mp4|webp))(?:\?v=\w+)?"', versioned, page)
+    return re.sub(r'"(/site\.css|/theme\.js|/(?:img|[\w-]+/media)/[\w-]+\.(?:mp4|webp))(?:\?v=\w+)?"', versioned, page)
 
 
 def formula():
@@ -114,6 +116,51 @@ def work(item, eager):
     return f'<article id="{item["slug"]}" class="{item["size"]} {item["slug"]}">{content}</article>'
 
 
+def medium(slug, item, alt, eager=False):
+    """One picture or video of a product page. A picture links to itself, so that small text in a screenshot can be read."""
+    source, size = f'/{slug}/media/{item["file"]}', f'width="{item["width"]}" height="{item["height"]}"'
+    alt = html.escape(alt)
+    if item["video"]:
+        return (f'<video controls muted loop playsinline preload="none" {size} poster="{source[:-4]}.webp" src="{source}" aria-label="{alt}"></video>')
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return f'<a href="{source}"><img src="{source}" {size} alt="{alt}"{load}></a>'
+
+
+def money(product):
+    return f'${product["price"]:.2f}'
+
+
+def product_page(slug, seo, products):
+    """The fields of the shell and the body for one product."""
+    product = products[slug]
+    name = product["name"].split(":")[0].removesuffix(" for Blender")
+    if len(seo["alts"]) != len(product["media"]):
+        raise SystemExit(f'{slug}: {len(product["media"])} pictures but {len(seo["alts"])} alts in src/seo.json')
+    pictures = list(zip(product["media"], seo["alts"]))
+    first = next((n for n, (item, _) in enumerate(pictures) if not item["video"]), None)
+    hero = medium(slug, *pictures.pop(first), eager=True) if first is not None else ""
+    gallery = "".join(medium(slug, item, alt) for item, alt in pictures)
+    how = (SRC / f'how/{seo["how"]}.html').read_text(encoding="utf-8").strip() if "how" in seo else ""
+    parts = [other for other in seo["related"] if slug == "lazy-loris-game-asset-kit"]
+    related = "".join(f'<li><a href="/{other}/">{html.escape(products[other]["name"])}</a>, {money(products[other])}'
+                      f'<p>{html.escape(products[other]["summary"])}</p></li>' for other in seo["related"])
+    title = f"The five tools one by one, together ${sum(products[p]['price'] for p in parts):.2f}" if parts else "Related tools"
+    address = f"{SITE}/{slug}/"
+    data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "description": seo["description"],
+            "url": address, "image": f"{address}share.jpg", "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"},
+            "offers": {"@type": "Offer", "price": f'{product["price"]:.2f}', "priceCurrency": product["currency"],
+                       "availability": "https://schema.org/InStock", "url": address}}
+    lead, heading, rest = product["description"].partition("<h3>")
+    guide = f'<span class="separator"> · </span><a href="/{slug}/guide.pdf">User guide (PDF)</a>' if (ROOT / slug / "guide.pdf").exists() else ""
+    body = {"name": html.escape(name), "kicker": html.escape(seo["kicker"]), "shop": SHOP + slug, "price": money(product), "guide": guide,
+            "hero": hero, "lead": lead, "how": how, "rest": heading + rest, "related": related, "more_title": title,
+            "gallery": f'<div class="gallery">{gallery}</div>' if gallery else "", "data": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}
+    page = dict(src="product", out=f"{slug}/index.html", path=f"/{slug}/", kind="plain", theme="#ffffff", theme_dark="#2a2728",
+                title=seo["title"], description=seo["description"], share=f"/{slug}/share.jpg")
+    return page, body
+
+
 def main():
     awake, asleep = loris()
     works = json.loads((SRC / "works.json").read_text(encoding="utf-8"))
@@ -124,14 +171,21 @@ def main():
         if group == "Blender":
             parts["shelf"] = tool_index(items)
     shell = (SRC / "shell.html").read_text(encoding="utf-8")
-    for page in PAGES:
-        body = fill((SRC / f'pages/{page["src"]}.html').read_text(encoding="utf-8"), parts)
-        meta = {k: html.escape(v) for k, v in page.items() if isinstance(v, str)}
+    seo = json.loads((SRC / "seo.json").read_text(encoding="utf-8"))
+    products = {slug: json.loads((SRC / f"products/{slug}.json").read_text(encoding="utf-8")) for slug in seo}
+    pages = [(page, {}) for page in PAGES] + [product_page(slug, entry, products) for slug, entry in seo.items()]
+    for page, fields in pages:
+        body = fill((SRC / f'pages/{page["src"]}.html').read_text(encoding="utf-8"), parts | fields)
+        meta = {"share": "/img/share.png"} | {k: html.escape(v) for k, v in page.items() if isinstance(v, str)}
         robots = '<meta name="robots" content="noindex">\n' if page.get("noindex") else ""
         out = ROOT / page["out"]
         out.parent.mkdir(exist_ok=True)
         out.write_text(stamp(fill(shell, meta | {"robots": robots, "body": body.strip()})), encoding="utf-8", newline="\n")
         print(page["out"], out.stat().st_size)
+    listed = "".join(f"<url><loc>{SITE}{page['path']}</loc></url>\n" for page, _ in pages if not page.get("noindex"))
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      f"{listed}</urlset>\n", encoding="utf-8", newline="\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
     for name, cart in HANDWRITTEN.items():
         nav = parts["nav"] if cart else re.sub(r'<a [^>]*>Cart</a>', "", parts["nav"])
         page = ROOT / name

@@ -1,0 +1,44 @@
+{
+ "name": "Lazy Loris Innards: removes hidden geometry",
+ "price": 9.99,
+ "currency": "USD",
+ "summary": "Finds the faces of a game asset nobody can see and removes them without touching your mesh. Blender 4.2 to 5.3.",
+ "description": "<p>Game props carry faces that no player ever sees: the wood behind an iron fitting, the inside of a closed chest, the end of a pipe pushed into a wall. Innards finds them, shows them in red over your model and removes them through a modifier you can switch off again.</p><h3>Find hidden faces</h3><ul>\n<li>Select one object or a whole assembly. Innards looks at all of it together, so a part inside another object counts as hidden.</li>\n<li>Choose who is looking: anyone outside, nobody at all for sealed parts, a player who walks in through a door, or your own cameras.</li>\n<li>Three safety levels set how much evidence a face needs before it is proposed.</li>\n<li>Faces without a clear decision are marked yellow and stay in the mesh.</li>\n</ul><h3>Check before you remove</h3><ul>\n<li>Preview Removal colours the model: green stays, red goes, yellow is uncertain, blue is protected. You can see the colours through the surface.</li>\n<li>Protect objects or a vertex group, or exclude a collection such as doors and removable panels.</li>\n<li>Whole components removes a part only when all of it is hidden.</li>\n</ul><h3>Remove and go back</h3><ul>\n<li>The removal is a Geometry Nodes modifier. Before / After switches it, Restore Original takes it away, Apply writes it into the mesh.</li>\n<li>The faces that stay keep their shading, also right beside a removed face.</li>\n</ul><h3>Limits</h3><ul>\n<li>For static meshes. Objects with modifiers, animation or shape keys are kept as they are, so apply modifiers on a copy first.</li>\n<li>Conservative, the default, removes only geometry sealed inside a closed surround. Many props have open edges and need Balanced.</li>\n<li>Balanced and Aggressive look from many sampled directions. A very thin slit can be missed, so check the preview.</li>\n<li>Transparent and one-sided materials never hide anything.</li>\n<li>Reflections, shadows and indirect light are not checked.</li>\n<li>In Blender versions before 4.5 the shading beside a removed face is restored when you click Apply, not while the modifier is live.</li>\n<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>\n<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension for Windows, <code>lazy_loris_innards-1.0.0-windows-x64.zip</code>.</li>\n<li>The extension for macOS, <code>lazy_loris_innards-1.0.0-macos-arm64.zip</code>.</li>\n<li>An <a href=\"/lazy-loris-innards/guide.pdf\">illustrated 16-page user guide (PDF)</a>.</li>\n<li>The source code, <code>lazy_loris_innards-1.0.0-source.zip</code>.</li>\n</ul><p>Innards is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href=\"https://polyhaven.com/\">Poly Haven</a>, licence CC0 1.0, and are not included: Treasure Chest by Rico Cilliers, Wine Barrel 01 and Wooden Crate 01 by James Ray Cock, Camera 01 by Rajil Jose Macatangay, Fire Hydrant by Gonçalo Felício.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "a2a013c4d6ef56e96f3b4df2df972090",
+   "file": "a2a013c4.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "f7f7a3247f901f32df04704c3ef75920",
+   "file": "f7f7a324.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "eb8611d5c0f4b24aecb7f936e064106f",
+   "file": "eb8611d5.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "ed93b33e5fee46c45cae7b04f5c9e195",
+   "file": "ed93b33e.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "138de5796f54546d4decc7d10cbe545f",
+   "file": "138de579.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

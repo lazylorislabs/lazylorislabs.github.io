@@ -1,0 +1,44 @@
+{
+ "name": "Lazy Loris Ladder: LOD generator",
+ "price": 11.99,
+ "currency": "USD",
+ "summary": "Builds levels of detail for game assets and works out when to switch between them. Blender 4.2 to 5.3.",
+ "description": "<p>A statue in the distance does not need all the triangles it has up close. Ladder builds the lighter versions, called levels of detail or LODs, names them for your engine and tells you from which distance each one is good enough.</p><h3>Build the levels</h3><ul>\n<li>Select your meshes and click Generate LODs. Each mesh gets a collection with an untouched copy as LOD0 and the lighter levels after it.</li>\n<li>Let Ladder place the levels by itself, or ask for percentages, a triangle count, a distance in scene units or an error in screen pixels.</li>\n<li>Texture seams, sharp edges and the borders between materials are reduced along their own line, so the texture stays where it belongs and split seams of imported meshes stay closed.</li>\n<li>Paint a vertex group to protect a face or a logo, and another one to reduce the back harder.</li>\n</ul><h3>Compare them with the original</h3><ul>\n<li>Step through the levels in the viewport, with the original wireframe drawn over them if you like.</li>\n<li>The heatmap colours where a level moved away from the original surface.</li>\n<li>The silhouette view marks pixels that the outline lost or gained.</li>\n<li>Drag a distance slider to see which level your game would show there.</li>\n</ul><h3>Switch distances</h3><ul><li>Enter the screen height, field of view and pixel error of your game. Ladder shows the distance from which each level fits.</li></ul><h3>Limits</h3><ul>\n<li>Ladder names the levels with the suffixes _LOD0, _LOD1 and so on and leaves the export to Blender's own exporters. Unity groups these names by itself, Unreal Engine needs an LOD group or separate imports, and in Godot you set the visibility ranges by hand. Exported levels were opened in Godot 4 through its normal glTF import. They were not opened in Unity or Unreal Engine.</li>\n<li>Shape keys are not carried over. Armatures are, so check the poses yourself.</li>\n<li>Separate parts each keep a few triangles, so a mesh made of many small parts has a lowest count. The panel says so when it is reached. Close to that count the large surfaces lose their shape first, so keep more triangles or delete the small parts beforehand.</li>\n<li>At very low counts short stretches of a seam or sharp edge can break.</li>\n<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>\n<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension for Windows, <code>lazy_loris_ladder-1.0.0-windows-x64.zip</code>.</li>\n<li>The extension for macOS, <code>lazy_loris_ladder-1.0.0-macos-arm64.zip</code>.</li>\n<li>An <a href=\"/lazy-loris-ladder/guide.pdf\">illustrated 13-page user guide (PDF)</a>.</li>\n<li>The source code, <code>lazy_loris_ladder-1.0.0-source.zip</code>.</li>\n</ul><p>Ladder is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href=\"https://polyhaven.com/\">Poly Haven</a>, licence CC0 1.0, and are not included: Gothic Statue by Benny Weimer.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "cc96f10b0d9c4924407041ca86e6e905",
+   "file": "cc96f10b.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "76a74ae752a69de5406d04223aa1cc02",
+   "file": "76a74ae7.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "84072e11c390ae1c6c61d67d34e5231c",
+   "file": "84072e11.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "e350d4ded7d6bf2a0b55198639bece5f",
+   "file": "e350d4de.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "03df4077e52f88dfb3ea969e0aaa3515",
+   "file": "03df4077.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

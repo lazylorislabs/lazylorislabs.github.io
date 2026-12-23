@@ -1,0 +1,44 @@
+{
+ "name": "Lazy Loris Facade: impostor generator",
+ "price": 19.99,
+ "currency": "USD",
+ "summary": "Bakes distant trees and props into cards with a few triangles, with a ready shader for Godot 4. Blender 4.2 to 5.3.",
+ "description": "<p>A tree at the far end of a valley can be a picture. Facade photographs your model from many directions and puts the pictures on a flat card that turns to the camera and shows the right one. Game artists call this an impostor.</p><h3>Bake the card</h3><ul>\n<li>Select the meshes and click Generate Impostor. Several parts can become one card.</li>\n<li>Three quality levels, or your own number of views, picture size and texture budget.</li>\n<li>Nine card types, for example views from above the ground, from all around, a ring for tall objects or two crossed planes.</li>\n<li>Bakes colour, normals with depth, occlusion with roughness and metallic, and emission. Light can be baked in as an extra map.</li>\n<li>The card is cut to the outline of the object, so less empty area is drawn.</li>\n</ul><h3>Compare it with the model</h3><ul>\n<li>Switch between model and card in the viewport.</li>\n<li>Split shows a fresh render beside the card for a direction that was not baked, at the distance you choose.</li>\n<li>The panel estimates the distance from which the card can take over in your game.</li>\n</ul><h3>Use it</h3><ul>\n<li>In Godot 4: export the maps and turn them into a scene with the included shader and script.</li>\n<li>In Blender: the card follows the scene camera and stays packed in your file.</li>\n</ul><h3>Limits</h3><ul>\n<li>The only game engine with a ready shader is Godot 4 (Forward+ renderer). For Unity and Unreal Engine there is none; you would have to write your own from the exported maps.</li>\n<li>For static objects. Animation is not baked.</li>\n<li>The default views look from the horizon upwards. If the camera can look at the object from below, choose the Octahedral type.</li>\n<li>Materials need a Principled BSDF connected directly to the output. Mixed shaders have to be simplified first.</li>\n<li>Seen close up a card looks flat, and the picture can change visibly as the camera moves round. Use it at a distance.</li>\n<li>Facade does not switch between model and card by itself, and every asset gets its own textures.</li>\n<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>\n<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension for Windows, <code>lazy_loris_facade-1.0.0-windows-x64.zip</code>.</li>\n<li>The extension for macOS, <code>lazy_loris_facade-1.0.0-macos-arm64.zip</code>.</li>\n<li>The shader and script for Godot 4, <code>lazy_loris_facade_godot-1.0.0.zip</code>.</li>\n<li>An <a href=\"/lazy-loris-facade/guide.pdf\">illustrated 13-page user guide (PDF)</a>.</li>\n<li>The source code, <code>lazy_loris_facade-1.0.0-source.zip</code>.</li>\n</ul><p>Facade is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href=\"https://polyhaven.com/\">Poly Haven</a>, licence CC0 1.0, and are not included: Quiver Tree 02 by Dario Barresi and Rico Cilliers.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "5b8169fef65b5a7fe1442c74210ffa92",
+   "file": "5b8169fe.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "dcc04d5d880fcdcac8cbb909338dd681",
+   "file": "dcc04d5d.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "127f9ae23fc4766949389c7c5e75f80e",
+   "file": "127f9ae2.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "47fc20611d4cb748a46c239fae4d2dc8",
+   "file": "47fc2061.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "387321b84a09108b2deb2c54ce37e9d4",
+   "file": "387321b8.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

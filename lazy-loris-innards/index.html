@@ -3,22 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/lazy-loris-innards">
-<title>Lazy Loris Innards</title>
-<meta name="description" content="Finds the faces of a game asset nobody can see and removes them without touching your mesh. For Blender 4.2 to 5.3.">
+<title>Innards: remove hidden faces from game assets in Blender</title>
+<meta name="description" content="Blender add-on that finds the interior faces of a game asset nobody can see and removes them through a modifier, without touching your mesh.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/lazy-loris-innards/">
+<meta property="og:title" content="Innards: remove hidden faces from game assets in Blender">
+<meta property="og:description" content="Blender add-on that finds the interior faces of a game asset nobody can see and removes them through a modifier, without touching your mesh.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lazy Loris Innards">
-<meta property="og:description" content="Finds the faces of a game asset nobody can see and removes them without touching your mesh. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/lazy-loris-innards/">
 <meta property="og:image" content="https://lazylorislabs.com/lazy-loris-innards/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/lazy-loris-innards">Lazy Loris Innards on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Lazy Loris Innards</h1>
+      <p>Finds and removes hidden faces in Blender through a modifier you can switch off again.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/lazy-loris-innards?wanted=true">Add to cart</a>
+        <p>$9.99<span class="separator"> · </span><a href="/lazy-loris-innards/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/lazy-loris-innards/media/a2a013c4.webp?v=5ed42f8c"><img src="/lazy-loris-innards/media/a2a013c4.webp?v=5ed42f8c" width="1280" height="640" alt="Hidden faces of a barrel, a crate and a chest in orange, beside the finished models" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Game props carry faces that no player ever sees: the wood behind an iron fitting, the inside of a closed chest, the end of a pipe pushed into a wall. Innards finds them, shows them in red over your model and removes them through a modifier you can switch off again.</p>
+
+<h3>Find hidden faces</h3><ul>
+<li>Select one object or a whole assembly. Innards looks at all of it together, so a part inside another object counts as hidden.</li>
+<li>Choose who is looking: anyone outside, nobody at all for sealed parts, a player who walks in through a door, or your own cameras.</li>
+<li>Three safety levels set how much evidence a face needs before it is proposed.</li>
+<li>Faces without a clear decision are marked yellow and stay in the mesh.</li>
+</ul><h3>Check before you remove</h3><ul>
+<li>Preview Removal colours the model: green stays, red goes, yellow is uncertain, blue is protected. You can see the colours through the surface.</li>
+<li>Protect objects or a vertex group, or exclude a collection such as doors and removable panels.</li>
+<li>Whole components removes a part only when all of it is hidden.</li>
+</ul><h3>Remove and go back</h3><ul>
+<li>The removal is a Geometry Nodes modifier. Before / After switches it, Restore Original takes it away, Apply writes it into the mesh.</li>
+<li>The faces that stay keep their shading, also right beside a removed face.</li>
+</ul><h3>Limits</h3><ul>
+<li>For static meshes. Objects with modifiers, animation or shape keys are kept as they are, so apply modifiers on a copy first.</li>
+<li>Conservative, the default, removes only geometry sealed inside a closed surround. Many props have open edges and need Balanced.</li>
+<li>Balanced and Aggressive look from many sampled directions. A very thin slit can be missed, so check the preview.</li>
+<li>Transparent and one-sided materials never hide anything.</li>
+<li>Reflections, shadows and indirect light are not checked.</li>
+<li>In Blender versions before 4.5 the shading beside a removed face is restored when you click Apply, not while the modifier is live.</li>
+<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>
+<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>
+</ul><h3>What you get</h3><ul>
+<li>The extension for Windows, <code>lazy_loris_innards-1.0.0-windows-x64.zip</code>.</li>
+<li>The extension for macOS, <code>lazy_loris_innards-1.0.0-macos-arm64.zip</code>.</li>
+<li>An <a href="/lazy-loris-innards/guide.pdf">illustrated 16-page user guide (PDF)</a>.</li>
+<li>The source code, <code>lazy_loris_innards-1.0.0-source.zip</code>.</li>
+</ul><p>Innards is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href="https://polyhaven.com/">Poly Haven</a>, licence CC0 1.0, and are not included: Treasure Chest by Rico Cilliers, Wine Barrel 01 and Wooden Crate 01 by James Ray Cock, Camera 01 by Rajil Jose Macatangay, Fire Hydrant by Gonçalo Felício.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/lazy-loris-innards/media/f7f7a324.webp?v=d608a9ba" src="/lazy-loris-innards/media/f7f7a324.mp4?v=a5c33101" aria-label="The hidden faces shown through the see-through props"></video><a href="/lazy-loris-innards/media/eb8611d5.webp?v=bf37f261"><img src="/lazy-loris-innards/media/eb8611d5.webp?v=bf37f261" width="1280" height="640" alt="Faces marked for removal in Blender" loading="lazy"></a><a href="/lazy-loris-innards/media/ed93b33e.webp?v=2eb6b2c7"><img src="/lazy-loris-innards/media/ed93b33e.webp?v=2eb6b2c7" width="1280" height="640" alt="The props after the removal look the same" loading="lazy"></a><a href="/lazy-loris-innards/media/138de579.webp?v=edf2a629"><img src="/lazy-loris-innards/media/138de579.webp?v=edf2a629" width="1280" height="640" alt="The settings that protect parts from removal" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/lazy-loris-game-asset-kit/">Lazy Loris Game Asset Kit</a>, $39.99<p>Five Blender tools for game assets: hidden faces, collision shapes, levels of detail, distant cards and a final check. Blender 4.2 to 5.3.</p></li><li><a href="/lazy-loris-ladder/">Lazy Loris Ladder: LOD generator</a>, $11.99<p>Builds levels of detail for game assets and works out when to switch between them. Blender 4.2 to 5.3.</p></li><li><a href="/lazy-loris-clearance/">Lazy Loris Clearance: collision shape generator</a>, $11.99<p>Fits collision shapes to game assets and keeps doorways and windows passable. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/lazy-loris-innards">Lazy Loris Innards on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lazy Loris Innards", "description": "Blender add-on that finds the interior faces of a game asset nobody can see and removes them through a modifier, without touching your mesh.", "url": "https://lazylorislabs.com/lazy-loris-innards/", "image": "https://lazylorislabs.com/lazy-loris-innards/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/lazy-loris-innards/"}}</script>
 </body>
 </html>

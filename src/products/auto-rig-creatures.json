@@ -1,0 +1,72 @@
+{
+ "name": "Auto Rig Creatures for Blender",
+ "price": 24.99,
+ "currency": "USD",
+ "summary": "Skeleton, skin weights and walk cycles for animal and creature meshes. Blender 4.2 to 5.3.",
+ "description": "<p>Select a creature mesh and click Auto Rig. The skeleton is read from the shape of the mesh, so a horse gets four leg chains, a spider eight and a snake one long spine. The mesh is skinned in the same step. One more click makes the legs walk or the tail wave.</p><h3>Skeleton</h3><ul>\n<li>Four-legged animals, crabs, spiders and insects, octopuses, snakes and worms. There is no template to fit and no marker to place on the body.</li>\n<li>Chains are named by what they are: spine, hips, head, tail, foreleg.L, hindleg.R. Symmetric models get mirrored bones.</li>\n<li>Up and front are found from the legs, the mirror plane and the head. You can also set them by hand.</li>\n<li>Fit Thin Limbs raises the resolution when legs, antennae or tails are too thin for the default.</li>\n</ul><h3>Skin weights</h3><ul>\n<li>Weights are computed inside the body, so they do not jump across a gap.</li>\n<li>Separate Limbs lets weight pass between two legs only through the part of the body they branch from.</li>\n<li>Intersecting parts, floating details and small open seams are allowed.</li>\n<li>Four bones per vertex by default, for game engines.</li>\n<li>Bind Skin computes the same weights for an armature you made yourself. It can rebind only the selected bones and keep the rest of your weight painting.</li>\n</ul><h3>Motion</h3><ul>\n<li>Add Gait makes two, four, six or eight legs walk in a wave, alternating or bounding gait, on the spot or forward. Stride, lift, ground time and cycle length are adjustable.</li>\n<li>Add Wave moves tails, tentacles and snake bodies. Add Spline IK puts a few control bones on a curve.</li>\n<li>Switch between rotating the joints and moving a foot target without losing the pose.</li>\n<li>Rig two eyes and a hinged jaw with four markers.</li>\n<li>Match the bones of two armatures and transfer an action from one to the other.</li>\n</ul><h3>Game export</h3><ul>\n<li>FBX for Unity and Unreal, binary glTF for Godot, with one root bone.</li>\n<li>Blender reads the written file back and compares every frame before it is saved.</li>\n</ul><p>Files open and play without the extension installed. It runs on the CPU and needs no extra install.</p><h3>Limits</h3><ul>\n<li>Made for creatures. It has not been tried on human characters.</li>\n<li>The body needs thickness. A single open surface, such as a flat wing, gets no bones.</li>\n<li>Wings get bones but no flight cycle, and a fringed wing gets several separate chains. Short ears follow the head and get no bone of their own.</li>\n<li>In a strongly twisted pose the front and the chain names can come out wrong. A calm standing pose works best.</li>\n<li>Legs that nearly touch can fold at the joint when they bend. Model them with a gap between them.</li>\n<li>Walks are made for level ground. Feet do not follow uneven terrain.</li>\n<li>Eyes and jaw must be separate pieces of the mesh. There are no controls for eyelids or lips.</li>\n<li>A simple creature takes about a second, a detailed animal up to about half a minute.</li>\n<li>A snake or fish lying at an angle may need Up and Front set by hand.</li>\n<li>Exported files have been checked by reading them back in Blender. They have not been opened in Unity, Unreal or Godot.</li>\n<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension, <code>auto_rigging-1.0.0.zip</code>.</li>\n<li>A demo scene with four simple creatures, <code>demo.blend</code>, and a rigged, walking rat, <code>rat.blend</code>.</li>\n<li>An <a href=\"/auto-rig-creatures/guide.pdf\">illustrated 34-page user guide (PDF)</a>.</li>\n</ul><p>The animals in the pictures are free models from other sites. Wolf, Arabian Horse, Grizzly Bear, Crab and Giant Forest Spider are from <a href=\"https://grab3d.com/\">Grab3D</a>, licence CC0 1.0. Grab3D made them with an AI image-to-3D tool and cleaned them up in Blender. They are not included. <a href=\"https://polyhaven.com/a/street_rat\">Street Rat</a> is by Sean Buckley, Poly Haven, licence CC0 1.0, and is included as <code>rat.blend</code>.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "c79f180d4bb2cdc696f44fa7e9664c04",
+   "file": "c79f180d.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "a503af9d830cc02f6d1b736a4b54596c",
+   "file": "a503af9d.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "364c69a392ea6e2e03a0134fc9d27f60",
+   "file": "364c69a3.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "d02aca0cbfd11d570de534e7cdefcfb3",
+   "file": "d02aca0c.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "f700a3a8f87ca9e4dde2286653fc5da4",
+   "file": "f700a3a8.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "46956b6dbd66aecaa36fd721e164eea5",
+   "file": "46956b6d.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "13b44e7e1550630519e5862f62ebade6",
+   "file": "13b44e7e.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "acb8133b78a36617176f0a2c4af77880",
+   "file": "acb8133b.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "b360db883bacf3ec67273260bee5cd5a",
+   "file": "b360db88.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

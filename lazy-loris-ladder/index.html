@@ -3,22 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/lazy-loris-ladder">
-<title>Lazy Loris Ladder</title>
-<meta name="description" content="Builds levels of detail for game assets and works out when to switch between them. For Blender 4.2 to 5.3.">
+<title>Ladder: LOD generator for Blender</title>
+<meta name="description" content="Generate levels of detail in Blender with names for Unity, Unreal Engine or Godot. Keeps UV seams and sharp edges and tells you when to switch.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/lazy-loris-ladder/">
+<meta property="og:title" content="Ladder: LOD generator for Blender">
+<meta property="og:description" content="Generate levels of detail in Blender with names for Unity, Unreal Engine or Godot. Keeps UV seams and sharp edges and tells you when to switch.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lazy Loris Ladder">
-<meta property="og:description" content="Builds levels of detail for game assets and works out when to switch between them. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/lazy-loris-ladder/">
 <meta property="og:image" content="https://lazylorislabs.com/lazy-loris-ladder/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/lazy-loris-ladder">Lazy Loris Ladder on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Lazy Loris Ladder</h1>
+      <p>Builds LODs in Blender and works out from which distance each one is good enough.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/lazy-loris-ladder?wanted=true">Add to cart</a>
+        <p>$11.99<span class="separator"> · </span><a href="/lazy-loris-ladder/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/lazy-loris-ladder/media/cc96f10b.webp?v=a4ffe1a9"><img src="/lazy-loris-ladder/media/cc96f10b.webp?v=a4ffe1a9" width="1280" height="640" alt="Four versions of a statue, two of them drawn with their triangles" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>A statue in the distance does not need all the triangles it has up close. Ladder builds the lighter versions, called levels of detail or LODs, names them for your engine and tells you from which distance each one is good enough.</p>
+
+<h3>Build the levels</h3><ul>
+<li>Select your meshes and click Generate LODs. Each mesh gets a collection with an untouched copy as LOD0 and the lighter levels after it.</li>
+<li>Let Ladder place the levels by itself, or ask for percentages, a triangle count, a distance in scene units or an error in screen pixels.</li>
+<li>Texture seams, sharp edges and the borders between materials are reduced along their own line, so the texture stays where it belongs and split seams of imported meshes stay closed.</li>
+<li>Paint a vertex group to protect a face or a logo, and another one to reduce the back harder.</li>
+</ul><h3>Compare them with the original</h3><ul>
+<li>Step through the levels in the viewport, with the original wireframe drawn over them if you like.</li>
+<li>The heatmap colours where a level moved away from the original surface.</li>
+<li>The silhouette view marks pixels that the outline lost or gained.</li>
+<li>Drag a distance slider to see which level your game would show there.</li>
+</ul><h3>Switch distances</h3><ul><li>Enter the screen height, field of view and pixel error of your game. Ladder shows the distance from which each level fits.</li></ul><h3>Limits</h3><ul>
+<li>Ladder names the levels with the suffixes _LOD0, _LOD1 and so on and leaves the export to Blender's own exporters. Unity groups these names by itself, Unreal Engine needs an LOD group or separate imports, and in Godot you set the visibility ranges by hand. Exported levels were opened in Godot 4 through its normal glTF import. They were not opened in Unity or Unreal Engine.</li>
+<li>Shape keys are not carried over. Armatures are, so check the poses yourself.</li>
+<li>Separate parts each keep a few triangles, so a mesh made of many small parts has a lowest count. The panel says so when it is reached. Close to that count the large surfaces lose their shape first, so keep more triangles or delete the small parts beforehand.</li>
+<li>At very low counts short stretches of a seam or sharp edge can break.</li>
+<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>
+<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>
+</ul><h3>What you get</h3><ul>
+<li>The extension for Windows, <code>lazy_loris_ladder-1.0.0-windows-x64.zip</code>.</li>
+<li>The extension for macOS, <code>lazy_loris_ladder-1.0.0-macos-arm64.zip</code>.</li>
+<li>An <a href="/lazy-loris-ladder/guide.pdf">illustrated 13-page user guide (PDF)</a>.</li>
+<li>The source code, <code>lazy_loris_ladder-1.0.0-source.zip</code>.</li>
+</ul><p>Ladder is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href="https://polyhaven.com/">Poly Haven</a>, licence CC0 1.0, and are not included: Gothic Statue by Benny Weimer.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/lazy-loris-ladder/media/76a74ae7.webp?v=e11f1f79" src="/lazy-loris-ladder/media/76a74ae7.mp4?v=7e9ae342" aria-label="The versions of the statue at growing distance"></video><a href="/lazy-loris-ladder/media/84072e11.webp?v=8bca54bc"><img src="/lazy-loris-ladder/media/84072e11.webp?v=8bca54bc" width="1280" height="640" alt="The triangles of a lighter version in Blender" loading="lazy"></a><a href="/lazy-loris-ladder/media/e350d4de.webp?v=b59d7cc9"><img src="/lazy-loris-ladder/media/e350d4de.webp?v=b59d7cc9" width="1280" height="640" alt="A map of how far the lighter version differs from the original" loading="lazy"></a><a href="/lazy-loris-ladder/media/03df4077.webp?v=7b8983c5"><img src="/lazy-loris-ladder/media/03df4077.webp?v=7b8983c5" width="1280" height="640" alt="The outline of the lighter version compared with the original" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/lazy-loris-game-asset-kit/">Lazy Loris Game Asset Kit</a>, $39.99<p>Five Blender tools for game assets: hidden faces, collision shapes, levels of detail, distant cards and a final check. Blender 4.2 to 5.3.</p></li><li><a href="/lazy-loris-facade/">Lazy Loris Facade: impostor generator</a>, $19.99<p>Bakes distant trees and props into cards with a few triangles, with a ready shader for Godot 4. Blender 4.2 to 5.3.</p></li><li><a href="/lazy-loris-innards/">Lazy Loris Innards: removes hidden geometry</a>, $9.99<p>Finds the faces of a game asset nobody can see and removes them without touching your mesh. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/lazy-loris-ladder">Lazy Loris Ladder on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lazy Loris Ladder", "description": "Generate levels of detail in Blender with names for Unity, Unreal Engine or Godot. Keeps UV seams and sharp edges and tells you when to switch.", "url": "https://lazylorislabs.com/lazy-loris-ladder/", "image": "https://lazylorislabs.com/lazy-loris-ladder/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "11.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/lazy-loris-ladder/"}}</script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+{
+ "name": "Motion Doctor for Blender",
+ "price": 19.99,
+ "currency": "USD",
+ "summary": "Finds errors in character animation, repairs them and reduces keys.",
+ "description": "<p>Motion Doctor finds what is wrong in a character animation and repairs it: feet that slide or sink into the floor, jitter, sudden jumps, flipped rotations and loops that do not close. It is made for motion capture and other animation with a key on every frame.</p><p>Select the armature and click Analyze Animation. You get a list of problems, each with its bone, its frames and a suggested repair. Click one to jump to it, then repair it with Fix Selected, or repair the whole list with Fix All. Your original action stays as it is. Switch between Before and After, and keep the repair with Apply or drop it with Revert.</p><h3>More tools</h3><ul>\n<li>Smooth takes spikes and noise out of the whole action.</li>\n<li>Reduce Keys removes the keys you do not need. You set how far the motion may change.</li>\n<li>Make a walk stay in place, or move its travel to the root bone.</li>\n<li>Remove drift, turn the path of a walk and close a loop.</li>\n</ul><h3>Good to know before you buy</h3><ul>\n<li>A rig driven by constraints or IK has to be baked first. The guide shows how, also for Rigify characters.</li>\n<li>Feet are found by the names of their bones, such as LeftFoot or foot.L.</li>\n<li>Smooth can soften a punch, a clap or a weak bounce. Compare those frames before you apply.</li>\n<li>It works on one armature and one action at a time, outside the NLA. It does not retarget motion or change the frame rate.</li>\n</ul><h3>What you get</h3><p>The extension, a demo scene and an <a href=\"/motion-doctor/guide.pdf\">illustrated 17-page user guide (PDF)</a>.</p><p>Blender 4.2 or later, tested on Windows and on macOS with Apple silicon. Linux has not been tested. GNU General Public License, version 3 or later.</p><p>The guide and the screenshots use a motion capture walk. The data used in this project was obtained from <a href=\"http://mocap.cs.cmu.edu\">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217.</p>",
+ "media": [
+  {
+   "id": "f58d43b3565e424d2dee7b73d93c872a",
+   "file": "f58d43b3.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "e70d80a56431031a9ff7a0ed01a8e906",
+   "file": "e70d80a5.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "baf31e3224bd2208811812a61d9c762d",
+   "file": "baf31e32.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "30ea3ef9e664f95d7b295a5c9f0db5d2",
+   "file": "30ea3ef9.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "d40a2a7f7466690502c322e5b7fd4e35",
+   "file": "d40a2a7f.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "1b8059b8710b4bb97ed84067479391f2",
+   "file": "1b8059b8.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "8929b9a39f60c94fab3d5f53d436c973",
+   "file": "8929b9a3.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "7dd38ce05929394f35c52920b969ddc1",
+   "file": "7dd38ce0.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "e135df3aaf20a1a013992e1811047715",
+   "file": "e135df3a.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  }
+ ]
+}

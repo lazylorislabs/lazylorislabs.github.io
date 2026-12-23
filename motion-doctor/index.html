@@ -3,23 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Doctor: fix foot sliding and mocap jitter in Blender</title>
+<meta name="description" content="Blender add-on for motion capture cleanup. Finds sliding feet, jitter, jumps and flipped rotations, repairs them and reduces keys. Reads Mixamo bone names.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/motion-doctor">
-<title>Motion Doctor</title>
-<meta name="description" content="Finds errors in character animation, repairs them and reduces keys. For Blender 4.2 or later.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/motion-doctor/">
+<meta property="og:title" content="Motion Doctor: fix foot sliding and mocap jitter in Blender">
+<meta property="og:description" content="Blender add-on for motion capture cleanup. Finds sliding feet, jitter, jumps and flipped rotations, repairs them and reduces keys. Reads Mixamo bone names.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Motion Doctor">
-<meta property="og:description" content="Finds errors in character animation, repairs them and reduces keys. For Blender 4.2 or later.">
 <meta property="og:url" content="https://lazylorislabs.com/motion-doctor/">
 <meta property="og:image" content="https://lazylorislabs.com/motion-doctor/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/motion-doctor">Motion Doctor on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Motion Doctor</h1>
+      <p>Motion capture cleanup for Blender: repairs sliding feet, jitter and sudden jumps, and reduces keys.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/motion-doctor?wanted=true">Add to cart</a>
+        <p>$19.99<span class="separator"> · </span><a href="/motion-doctor/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/motion-doctor/media/f58d43b3.webp?v=2428b9da"><img src="/motion-doctor/media/f58d43b3.webp?v=2428b9da" width="1280" height="800" alt="A walking robot before and after the repair: the jagged path of its hand becomes smoother" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Motion Doctor finds what is wrong in a character animation and repairs it: feet that slide or sink into the floor, jitter, sudden jumps, flipped rotations and loops that do not close. It is made for motion capture and other animation with a key on every frame.</p><p>Select the armature and click Analyze Animation. You get a list of problems, each with its bone, its frames and a suggested repair. Click one to jump to it, then repair it with Fix Selected, or repair the whole list with Fix All. Your original action stays as it is. Switch between Before and After, and keep the repair with Apply or drop it with Revert.</p>
+<h2>Fix foot sliding in motion capture</h2>
+<ol>
+<li>Import the motion capture file and select its armature.</li>
+<li>Open the Doctor tab in the sidebar, set the preset to Motion Capture and click Analyze Animation.</li>
+<li>Select a Foot sliding finding and click Fix Selected. The planted foot holds its place on the floor and the leg follows.</li>
+<li>Compare Before and After, then click Apply.</li>
+</ol>
+<h2>Mixamo and other skeletons</h2>
+<p>Motion Doctor finds the feet by the names of their bones and knows the names Mixamo uses, such as mixamorig:LeftFoot, as well as names like Foot.L, foot_r and l_foot. Rigify characters work after a bake. It has not been tested on a file downloaded from Mixamo.</p>
+<h3>More tools</h3><ul>
+<li>Smooth takes spikes and noise out of the whole action.</li>
+<li>Reduce Keys removes the keys you do not need. You set how far the motion may change.</li>
+<li>Make a walk stay in place, or move its travel to the root bone.</li>
+<li>Remove drift, turn the path of a walk and close a loop.</li>
+</ul><h3>Good to know before you buy</h3><ul>
+<li>A rig driven by constraints or IK has to be baked first. The guide shows how, also for Rigify characters.</li>
+<li>Feet are found by the names of their bones, such as LeftFoot or foot.L.</li>
+<li>Smooth can soften a punch, a clap or a weak bounce. Compare those frames before you apply.</li>
+<li>It works on one armature and one action at a time, outside the NLA. It does not retarget motion or change the frame rate.</li>
+</ul><h3>What you get</h3><p>The extension, a demo scene and an <a href="/motion-doctor/guide.pdf">illustrated 17-page user guide (PDF)</a>.</p><p>Blender 4.2 or later, tested on Windows and on macOS with Apple silicon. Linux has not been tested. GNU General Public License, version 3 or later.</p><p>The guide and the screenshots use a motion capture walk. The data used in this project was obtained from <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/motion-doctor/media/e70d80a5.webp?v=af1b0f45" src="/motion-doctor/media/e70d80a5.mp4?v=4ba926de" aria-label="The same walk with noise and sliding feet, and after Fix All"></video><a href="/motion-doctor/media/baf31e32.webp?v=8bc10d0a"><img src="/motion-doctor/media/baf31e32.webp?v=8bc10d0a" width="1280" height="640" alt="The report in Blender&#x27;s sidebar, with a Jitter finding on an elbow selected" loading="lazy"></a><a href="/motion-doctor/media/30ea3ef9.webp?v=b311c0bc"><img src="/motion-doctor/media/30ea3ef9.webp?v=b311c0bc" width="1280" height="640" alt="A Foot sliding finding on the right foot of a motion capture walk" loading="lazy"></a><a href="/motion-doctor/media/d40a2a7f.webp?v=69b463fb"><img src="/motion-doctor/media/d40a2a7f.webp?v=69b463fb" width="1280" height="640" alt="The Motion page with the tools for root travel and loops" loading="lazy"></a><a href="/motion-doctor/media/1b8059b8.webp?v=d57df49a"><img src="/motion-doctor/media/1b8059b8.webp?v=d57df49a" width="1280" height="640" alt="A foot at five frames of a walk: below the floor before, on the floor after" loading="lazy"></a><a href="/motion-doctor/media/8929b9a3.webp?v=b034c256"><img src="/motion-doctor/media/8929b9a3.webp?v=b034c256" width="1280" height="640" alt="A rotation curve with 317 keys before and 62 after Reduce Keys" loading="lazy"></a><a href="/motion-doctor/media/7dd38ce0.webp?v=70ae7358"><img src="/motion-doctor/media/7dd38ce0.webp?v=70ae7358" width="1280" height="640" alt="A robot arm whose jagged path becomes a smooth loop" loading="lazy"></a><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/motion-doctor/media/e135df3a.webp?v=19b2707c" src="/motion-doctor/media/e135df3a.mp4?v=f1bfb76f" aria-label="The arm in motion, before and after smoothing"></video></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/contact/">Contact for Blender</a>, $14.99<p>Keeps feet planted and hands on props in character animation.</p></li><li><a href="/auto-rig-creatures/">Auto Rig Creatures for Blender</a>, $24.99<p>Skeleton, skin weights and walk cycles for animal and creature meshes. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/motion-doctor">Motion Doctor on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Motion Doctor", "description": "Blender add-on for motion capture cleanup. Finds sliding feet, jitter, jumps and flipped rotations, repairs them and reduces keys. Reads Mixamo bone names.", "url": "https://lazylorislabs.com/motion-doctor/", "image": "https://lazylorislabs.com/motion-doctor/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "19.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/motion-doctor/"}}</script>
 </body>
 </html>

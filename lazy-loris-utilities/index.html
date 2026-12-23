@@ -3,23 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy Loris Utilities: mesh repair and render queue for Blender</title>
+<meta name="description" content="Four Blender tools in one add-on: repair broken meshes, merge duplicate materials and images, fit textures to the camera and queue renders.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/lazy-loris-utilities">
-<title>Lazy Loris Utilities</title>
-<meta name="description" content="Mesh Triage, Twin Merge, Render Check and Frame Queue in one extension. For Blender 4.2 or later.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/lazy-loris-utilities/">
+<meta property="og:title" content="Lazy Loris Utilities: mesh repair and render queue for Blender">
+<meta property="og:description" content="Four Blender tools in one add-on: repair broken meshes, merge duplicate materials and images, fit textures to the camera and queue renders.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lazy Loris Utilities">
-<meta property="og:description" content="Mesh Triage, Twin Merge, Render Check and Frame Queue in one extension. For Blender 4.2 or later.">
 <meta property="og:url" content="https://lazylorislabs.com/lazy-loris-utilities/">
 <meta property="og:image" content="https://lazylorislabs.com/lazy-loris-utilities/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/lazy-loris-utilities">Lazy Loris Utilities on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Lazy Loris Utilities</h1>
+      <p>Mesh repair, duplicate cleanup, texture sizing and a render queue in one Blender add-on.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/lazy-loris-utilities?wanted=true">Add to cart</a>
+        <p>$14.99<span class="separator"> · </span><a href="/lazy-loris-utilities/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/lazy-loris-utilities/media/5100f232.webp?v=18a06d70"><img src="/lazy-loris-utilities/media/5100f232.webp?v=18a06d70" width="1280" height="800" alt="The four tools: Mesh Triage, Twin Merge, Render Check and Frame Queue" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Four jobs that come up in most Blender projects, in one extension: repair a broken mesh, merge duplicate materials and images, fit textures to what the camera sees, and render several files one after another. Each tool has its own panel in the Utilities tab of the sidebar.</p><p><strong>Mesh Triage</strong> finds duplicate vertices, flipped faces, inside-out parts, loose geometry, holes, faces that cut through each other, thin walls and more, and marks them in the viewport. Fix All repairs the safe ones and leaves the rest of the mesh as it was. Tolerances follow the size of the model, so a part a few millimetres wide is repaired correctly at the default settings. Make Manifold closes a mesh for 3D printing. A copy of the mesh is kept, and Restore puts it back.</p><p><strong>Twin Merge</strong> finds materials, images, node groups, lights and meshes that are equal in content, whatever they are called, and lists every group before anything changes. You choose which copy to keep. A copy with one changed value stays separate, and the report says where it differs.</p><p><strong>Render Check</strong> measures how large each texture appears in the camera across the animation and makes smaller copies of the ones with more detail than the render can show. Your original files stay, and Restore switches back to them. It also lists very dense meshes, objects hidden in the viewport that still render, heavy render subdivision and missing images.</p><p><strong>Frame Queue</strong> renders several blend files, scenes, cameras and view layers one after another in the background while you work. Finished frames are skipped, so after a crash or power cut it goes on with the first missing frame. Before it starts, it looks for missing files, a missing camera, two jobs that write the same images, unbaked simulations and too little disk space. It can start at a set time, shut the computer down at the end and send a message to Discord, Slack or ntfy.</p>
+
+<h3>Good to know before you buy</h3><ul>
+<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>
+<li>Mesh Triage repairs meshes. It does not dissolve edges, turn triangles into quads or save your own presets. Make Manifold leaves parts that cut through each other as they are and counts them; joining them is a separate repair.</li>
+<li>Render Check shows a list of old and new sizes before you apply them, with no picture of the result. By default it keeps 1.5 texture pixels per rendered pixel; a lower setting saves more memory and can look softer.</li>
+<li>Frame Queue shows the remaining time once the first frames are done. It renders on one computer. Making an MP4 from the frames needs FFmpeg installed, and the video has no sound.</li>
+</ul><p>Includes the extension zip and an <a href="/lazy-loris-utilities/guide.pdf">illustrated 49-page user guide (PDF)</a>. You can read the guide before you buy. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><a href="/lazy-loris-utilities/media/42907790.webp?v=b4fb8422"><img src="/lazy-loris-utilities/media/42907790.webp?v=b4fb8422" width="1280" height="800" alt="A monkey head with holes beside the repaired one" loading="lazy"></a><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/lazy-loris-utilities/media/8cbb50d3.webp?v=88f4d15a" src="/lazy-loris-utilities/media/8cbb50d3.mp4?v=23b1b3e9" aria-label="Mesh Triage finding and repairing the holes"></video><a href="/lazy-loris-utilities/media/7e9b8309.webp?v=e40acd59"><img src="/lazy-loris-utilities/media/7e9b8309.webp?v=e40acd59" width="1280" height="800" alt="Mesh Triage&#x27;s list of problems on the monkey head" loading="lazy"></a><a href="/lazy-loris-utilities/media/03621b48.webp?v=d3260413"><img src="/lazy-loris-utilities/media/03621b48.webp?v=d3260413" width="1280" height="800" alt="Twin Merge: 28 materials, images, node groups and meshes merged into 14" loading="lazy"></a><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/lazy-loris-utilities/media/f94ba5fe.webp?v=03d032e4" src="/lazy-loris-utilities/media/f94ba5fe.mp4?v=c6f8bb42" aria-label="Twin Merge finding duplicates in a scene"></video><a href="/lazy-loris-utilities/media/758f1a32.webp?v=4dabb464"><img src="/lazy-loris-utilities/media/758f1a32.webp?v=4dabb464" width="1280" height="800" alt="Twin Merge&#x27;s list of duplicates" loading="lazy"></a><a href="/lazy-loris-utilities/media/01e9e4d1.webp?v=8eff6c90"><img src="/lazy-loris-utilities/media/01e9e4d1.webp?v=8eff6c90" width="1280" height="800" alt="Render Check: textures sized to what the camera sees, 512 MB down to 7 MB" loading="lazy"></a><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/lazy-loris-utilities/media/0e820abd.webp?v=5fa64127" src="/lazy-loris-utilities/media/0e820abd.mp4?v=78258ed4" aria-label="Render Check fitting the textures of a scene"></video><a href="/lazy-loris-utilities/media/9e96d520.webp?v=f8b00134"><img src="/lazy-loris-utilities/media/9e96d520.webp?v=f8b00134" width="1280" height="800" alt="Render Check&#x27;s panel with the texture sizes" loading="lazy"></a><a href="/lazy-loris-utilities/media/c32279d3.webp?v=33ee05d1"><img src="/lazy-loris-utilities/media/c32279d3.webp?v=33ee05d1" width="1280" height="800" alt="Frame Queue: a stopped queue that renders only the missing frames" loading="lazy"></a><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/lazy-loris-utilities/media/d6352dc3.webp?v=9b053eec" src="/lazy-loris-utilities/media/d6352dc3.mp4?v=8f5fd8fd" aria-label="Frame Queue rendering two cameras"></video><a href="/lazy-loris-utilities/media/0ea09127.webp?v=ba008b9e"><img src="/lazy-loris-utilities/media/0ea09127.webp?v=ba008b9e" width="1280" height="800" alt="Frame Queue&#x27;s panel during a render" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/lazy-loris-game-asset-kit/">Lazy Loris Game Asset Kit</a>, $39.99<p>Five Blender tools for game assets: hidden faces, collision shapes, levels of detail, distant cards and a final check. Blender 4.2 to 5.3.</p></li><li><a href="/lazy-loris-last-look/">Lazy Loris Last Look: asset checker for game export</a>, $14.99<p>Checks game assets before export, repairs some defects and writes a report. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/lazy-loris-utilities">Lazy Loris Utilities on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lazy Loris Utilities", "description": "Four Blender tools in one add-on: repair broken meshes, merge duplicate materials and images, fit textures to the camera and queue renders.", "url": "https://lazylorislabs.com/lazy-loris-utilities/", "image": "https://lazylorislabs.com/lazy-loris-utilities/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/lazy-loris-utilities/"}}</script>
 </body>
 </html>

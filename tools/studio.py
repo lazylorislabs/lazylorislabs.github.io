@@ -301,7 +301,18 @@ def twins():
                 size=(2400, 1280), elev=18, fill=0.80)
 
 
-SUBJECTS = dict(fur=fur, magnets=magnets, morph=morph, gyroid=gyroid, growth=growth, animals=animals, bones=bones, robot=robot, twins=twins)
+def tiles():
+    """The ball and the double frame of Tile Anything's demo scene."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    names = ["Genus2", "Genus2 | Tiles", "Sphere", "Sphere | Tiles"]
+    with bpy.data.libraries.load(str(PLUGINS / "tile-anything/extension/docs/demo.blend")) as (_, scene):
+        scene.objects = names
+    for ob in scene.objects:
+        bpy.context.scene.collection.objects.link(ob)
+    return dict(centre=(0, 0, 2.1), radius=4.1, light=3.4, floor=0.0, size=(2400, 1700), elev=20, fill=0.9)
+
+
+SUBJECTS = dict(tiles=tiles, fur=fur, magnets=magnets, morph=morph, gyroid=gyroid, growth=growth, animals=animals, bones=bones, robot=robot, twins=twins)
 
 
 def floor(height, r):

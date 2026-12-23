@@ -1,0 +1,72 @@
+{
+ "name": "Procedural Generators for Blender",
+ "price": 24.99,
+ "currency": "USD",
+ "summary": "TPMS and strut lattices, phyllotaxis and fractals as live modifiers. Blender 4.2 to 5.3.",
+ "description": "<p>Fill any closed mesh, or a block, with a lattice. Place seeds, scales or spines in Fibonacci spirals on your own models. Build Mandelbulbs, Menger sponges and other fractals as closed meshes. Each one is a Geometry Nodes modifier, so every setting can be changed and keyframed afterwards.</p><h3>Lattices</h3><ul>\n<li>32 cells: 23 minimal surfaces (gyroid, Schwarz P and D, Neovius, I-WP, Lidinoid and 17 more), 7 strut lattices (cubic, BCC, FCC, octet truss, Kelvin foam, Weaire-Phelan foam, diamond) and Voronoi foam with open or closed cells.</li>\n<li>Your own cell: type a formula such as sin(k x) cos y + sin y cos z + sin z cos x. Names such as k become sliders.</li>\n<li>Set the relative density.</li>\n<li>Or set the thickness of the wall or the strut in scene units.</li>\n<li>Grade the density from skin to core, around an object or with a painted attribute. Grade the cell size along one axis.</li>\n<li>Wrap the cells around an axis for tubes, or around a centre for balls.</li>\n<li>Add a solid skin, and drain holes at the 3D cursor for powder or resin.</li>\n<li>Measure shows volume, area, density and open edges. Make Real Copy gives a plain mesh for STL export.</li>\n</ul><h3>Phyllotaxis</h3><ul>\n<li>Axial for cones, cacti and fruit, Polar for flower heads and domes, Disc for sunflowers.</li>\n<li>Every organ gets the same area of your mesh.</li>\n<li>Use any object as the organ. Set its size from start to end, tilt it, and grow the pattern with one slider.</li>\n</ul><h3>Fractals</h3><ul><li>Mandelbulb with any power, Julia bulb, Mandelbox, quaternion Julia set, Menger sponge up to level 5 and Sierpinski tetrahedron up to level 8.</li></ul><p>28 presets are included. Files open and render the same without the extension installed.</p><h3>Limits</h3><ul>\n<li>Sheet walls are even when they are thin compared with the cell. Thick walls vary more, most of all on surfaces with fine detail.</li>\n<li>Lattices are real meshes. Many small cells or thin walls give millions of triangles and take seconds to minutes.</li>\n<li>A foam covers up to 40 cells along each axis, 36 with closed cells.</li>\n<li>Cell size changes along one axis or along the radius, and the cells stretch that way only.</li>\n<li>A modelled mesh cannot be used as a cell, and strut joints are not rounded.</li>\n<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension, <code>procedural_generators-1.0.0.zip</code>.</li>\n<li>Two demo scenes, <code>demo.blend</code> and <code>lattices.blend</code>.</li>\n<li>An <a href=\"/procedural-generators/guide.pdf\">illustrated 44-page user guide (PDF)</a>.</li>\n</ul><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "ebf7cdadb2e89fd585ff104a1aad62cf",
+   "file": "ebf7cdad.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "b74454795d58a1c5ff67c6b6a54790fe",
+   "file": "b7445479.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "9a2d7d5e83246a98bb0a11ee5ff18e46",
+   "file": "9a2d7d5e.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "0b860f3f51a4a9a77d7a47e231a47961",
+   "file": "0b860f3f.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "c2634b95530f7909de4d5488d202d862",
+   "file": "c2634b95.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "9ae113e90d7622da5d9b484d69eae560",
+   "file": "9ae113e9.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "2a4275bdf928c9ea110b055eef304681",
+   "file": "2a4275bd.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "b831e7508cc7c67a1306cd5867107a83",
+   "file": "b831e750.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "3d3a10639dde3b6c88d4e3712841cfb2",
+   "file": "3d3a1063.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

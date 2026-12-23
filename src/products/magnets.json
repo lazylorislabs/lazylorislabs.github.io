@@ -1,0 +1,23 @@
+{
+ "name": "Magnets for Blender",
+ "price": 9.99,
+ "currency": "USD",
+ "summary": "Magnets as scene objects that shape meshes, hair, instances and attributes.",
+ "description": "<p>Place magnets in your scene like lights or bones. Move, rotate, parent and keyframe them, and the objects you choose bend, comb, move or change colour where the magnets reach, live in the viewport.</p><p>Eight magnet types: Point, Directional, Vortex, Surface, Domain, Curve, Mesh and Turbulence. Where Domain magnets overlap, the strongest one takes over, which gives sharp borders such as partings in fur. Each magnet can fill a sphere, box, cylinder, cone, torus, slab, gradient or infinite region; scale it to stretch its shape.</p><p>Deform moves points of meshes, curves and point clouds. Comb Hair bends hair curves and keeps every hair's length. Instances moves, turns and scales scattered or cloned objects. Field Attributes writes the field for your materials and Geometry Nodes. Field Preview draws arrows in the viewport. In Blender 5.2 and newer, Magnet Force drives Hair Dynamics and Cloth Dynamics with a steady push, drag, an expanding blast or travelling wind gusts.</p><p>Draw your own falloff curve, set Hardness, Invert and Noise, and combine magnets with Add, Subtract, Multiply, Max and Min. Mask any effect with an image, painted weights, curvature, edge angle, slope or distance from an open border.</p><p>Trail leaves a combed path that fades over the frames. Spring and Damping make points swing after a passing magnet and settle. Bake Sound to Strength keys a magnet's strength from a sound file.</p><p>Ten presets with rendered previews in Add &gt; Magnet &gt; Presets: Bulge, Dent, Wind, Swirl, Spotlight, Ripple Ring, Wipe, Box Region, Breakup and Gust.</p><p>Magnets parent to bones and objects and never appear in renders. Every effect is a Geometry Nodes modifier, so files open and render the same without the extension installed.</p><p>Includes the extension zip, two demo scenes and an <a href=\"/magnets/guide.pdf\">illustrated 42-page user guide (PDF)</a>. Blender 4.2 or later; Magnet Force needs Blender 5.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "a1dedebc5558704d816a66efa7e0be92",
+   "file": "a1dedebc.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "b21227cd2b527977fe74e866e5666e49",
+   "file": "b21227cd.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  }
+ ]
+}

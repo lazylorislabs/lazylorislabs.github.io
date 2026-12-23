@@ -1,0 +1,65 @@
+{
+ "name": "Contact for Blender",
+ "price": 14.99,
+ "currency": "USD",
+ "summary": "Keeps feet planted and hands on props in character animation.",
+ "description": "<p>Contact corrects feet that slide and hands that drift from what they hold. It needs a baked skeleton, in which every bone carries its own keys, as in imported motion capture. A rig driven by constraints or IK has to be baked to a plain skeleton first, and the guide shows how. Characters generated from Rigify's Basic Human and Human meta-rigs work after a bake with the default settings.</p><p>Select the armature and click Fix Foot Sliding. Contact finds the frames in which a foot is planted, locks the heel, ball or toe that carries the weight and solves the leg. On a rig with a toe bone the toes bend while the heel lifts. The result is a new action, and Revert returns to the original.</p><ul>\n<li>Fix Foot Sliding holds each plant on a flat floor. A foot can turn on its heel or ball.</li>\n<li>Adapt to Terrain places the steps of a walk on a mesh such as stairs or a ramp and tilts each foot with the surface.</li>\n<li>Snap to Ground keeps the soles at floor height for the whole clip.</li>\n<li>Add Contact holds a hand on a moving prop, on a face of a deforming mesh or on a bone of another character.</li>\n<li>Every contact is an interval with a first and last frame, a strength and a blend. You can edit it in the panel or drag it in the Timeline.</li>\n</ul><p>Contact locks points on a bone, so other parts of a mesh can still pass through a surface. It does not smooth noisy motion. Corrected bones get a key on every frame, and the action has to be edited outside the NLA. Fast slides and turns can be taken for plants, so check the intervals before you bake.</p><p>Includes the extension zip and an <a href=\"/contact/guide.pdf\">illustrated 18-page user guide (PDF)</a>. Blender 4.2 or later, tested on Windows and on macOS with Apple silicon; Linux has not been tested. GNU General Public License, version 3 or later.</p><p>The guide uses a motion capture walk. The data used in this project was obtained from <a href=\"http://mocap.cs.cmu.edu\">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217.</p>",
+ "media": [
+  {
+   "id": "92453347dc684cf6c6531763e2dd82fb",
+   "file": "92453347.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "18237e04e384fd049261191b93a37f60",
+   "file": "18237e04.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "4a604ea6814ac14649112f9ef6a8d5a1",
+   "file": "4a604ea6.webp",
+   "video": false,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "99377a87cc0423aa257fbef93e724814",
+   "file": "99377a87.webp",
+   "video": false,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "7e956f6348412625bb1333bad3d6778e",
+   "file": "7e956f63.webp",
+   "video": false,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "444ed5819262543586ac90bc9e46282e",
+   "file": "444ed581.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "37f02b66250a6d66171bc52c8a6b9a79",
+   "file": "37f02b66.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "60f225b0e550b861fc37cb80bf010843",
+   "file": "60f225b0.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "name": "Metamorphium",
+ "price": 12.99,
+ "currency": "USD",
+ "summary": "Morph any mesh into any other. Blender 4.2 to 5.3.",
+ "description": "<p>Turn any mesh into any other: text into a head, a head into a ring. The meshes can have different vertex counts and different topology, and they can be open or closed. Pick two objects, press Create Morph and keyframe one slider, or select ten objects and morph through all of them in turn.</p><p>Metamorphium matches two meshes by optimal transport, the matching that moves the least material over the shortest distance, and animates along it.</p><h3>Two methods</h3><ul>\n<li>Volume: the solid flows and a new surface is built every frame, so the topology can change. A hole opens with a smooth, round rim, parts split and merge. Exact Ends shows the original meshes at 0 and 1.</li>\n<li>Surface: both meshes flow into each other and keep their faces, UVs and materials. For shapes with the same number of parts and holes; the add-on tells you when they differ.</li>\n</ul><p>A third style, Particles, shows the transport points, for dissolve and swarm looks.</p><h3>Input meshes</h3><ul>\n<li>Volume closes holes, unites overlapping parts and handles split vertices and flipped faces. Converted text and models built from several parts work as they are.</li>\n<li>Flat sheets such as a plane or a leaf get a thickness while they morph.</li>\n<li>Create Morph leaves the source and target objects as they are.</li>\n</ul><h3>Animation</h3><ul>\n<li>Animate 0 to 1: start frame, length, easing, hold at the target, and morph back.</li>\n<li>Morph Sequence: select any number of meshes and get one morph per pair, keyframed one after the other with a hold at each shape.</li>\n<li>Move, rotate, scale or parent the morph object while it morphs.</li>\n<li>Follow Deformation: the source and target can move while they morph. Shape keys, bones and object motion are read every frame.</li>\n</ul><h3>Transition effects</h3><p>Dissolve, Voxel, Particles, Swirl, Shell by Shell and Direction Sweep, each with a Strength slider. Every effect fades back to the plain morph at 0 and 1, so the ends stay exact.</p><h3>Apply the mapping to another mesh</h3><p>Place another mesh over the source and press Apply Mapping: it follows the same morph through a Morph Deform modifier driven by the same Factor, and keeps its own faces and materials.</p><h3>Volume, colour and glow</h3><ul>\n<li>The enclosed volume can follow the matching, or move linearly from source to target, which keeps it constant when both have the same volume.</li>\n<li>The colour moves from the source's colours to the target's. Glow lights up the parts that travel furthest.</li>\n<li><code>morph_color</code>, <code>morph_mix</code> and <code>morph_glow</code> attributes for your own shaders.</li>\n</ul><h3>Output</h3><ul>\n<li>A Geometry Nodes modifier with one Factor slider; stack other modifiers after it.</li>\n<li>Files open and render the same without the add-on, so render farms need nothing extra.</li>\n</ul><h3>Limits</h3><ul>\n<li>Volume rebuilds the surface on a grid: details smaller than a grid cell need a higher Resolution. Very thin parts with no counterpart on the other shape, such as the ears of a head that turns into a ring, draw back into the body early in the morph.</li>\n<li>The match is computed once, at the bake. After editing the source or target, or changing their vertex order, press Rebake.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension, <code>metamorphium-1.2.0.zip</code>, for Blender 4.2 to 5.3. Tested on 4.2, 4.5, 5.1, 5.2 and 5.3.</li>\n<li>A demo scene, <code>demo.blend</code>.</li>\n<li>An <a href=\"/metamorphium/guide.pdf\">illustrated 20-page user guide</a> (PDF).</li>\n<li>12 months of updates and support by message.</li>\n</ul><p>To install: in Blender, open Edit &gt; Preferences &gt; Get Extensions, choose Install from Disk in the menu at the top right, and pick the zip.</p><p>Licence: GPL-3.0-or-later.</p>",
+ "media": [
+  {
+   "id": "5420761556c7447e2cea110b0ee9e50c",
+   "file": "54207615.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "f80d64591f62b3887c6910d5449a3128",
+   "file": "f80d6459.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "01c94df291d255e0d039b38be4a1f1e6",
+   "file": "01c94df2.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "da7cd35c574eda068002378d655125d1",
+   "file": "da7cd35c.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "bfc96fdab9b90adcc0a0abb90a81a352",
+   "file": "bfc96fda.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "3d48d45c119a68d36a04f9368470e318",
+   "file": "3d48d45c.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "d31fa8cac5fa729d8f8f3fea733c44fc",
+   "file": "d31fa8ca.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

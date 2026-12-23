@@ -3,23 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metamorphium: morph any mesh into another in Blender</title>
+<meta name="description" content="Blender morph add-on for meshes with different vertex counts and topology: text into a head, a head into a ring. One slider to keyframe.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/metamorphium">
-<title>Metamorphium</title>
-<meta name="description" content="Morph any mesh into any other. For Blender 4.2 to 5.3.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/metamorphium/">
+<meta property="og:title" content="Metamorphium: morph any mesh into another in Blender">
+<meta property="og:description" content="Blender morph add-on for meshes with different vertex counts and topology: text into a head, a head into a ring. One slider to keyframe.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Metamorphium">
-<meta property="og:description" content="Morph any mesh into any other. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/metamorphium/">
 <meta property="og:image" content="https://lazylorislabs.com/metamorphium/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/metamorphium">Metamorphium on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Metamorphium</h1>
+      <p>Mesh morphing for Blender, also between shapes with different topology.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/metamorphium?wanted=true">Add to cart</a>
+        <p>$12.99<span class="separator"> · </span><a href="/metamorphium/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/metamorphium/media/54207615.webp?v=36599acc"><img src="/metamorphium/media/54207615.webp?v=36599acc" width="1280" height="640" alt="The letters B8 turning into a monkey head in four steps" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Turn any mesh into any other: text into a head, a head into a ring. The meshes can have different vertex counts and different topology, and they can be open or closed. Pick two objects, press Create Morph and keyframe one slider, or select ten objects and morph through all of them in turn.</p><p>Metamorphium matches two meshes by optimal transport, the matching that moves the least material over the shortest distance, and animates along it.</p>
+
+<h3>Two methods</h3><ul>
+<li>Volume: the solid flows and a new surface is built every frame, so the topology can change. A hole opens with a smooth, round rim, parts split and merge. Exact Ends shows the original meshes at 0 and 1.</li>
+<li>Surface: both meshes flow into each other and keep their faces, UVs and materials. For shapes with the same number of parts and holes; the add-on tells you when they differ.</li>
+</ul><p>A third style, Particles, shows the transport points, for dissolve and swarm looks.</p><h3>Input meshes</h3><ul>
+<li>Volume closes holes, unites overlapping parts and handles split vertices and flipped faces. Converted text and models built from several parts work as they are.</li>
+<li>Flat sheets such as a plane or a leaf get a thickness while they morph.</li>
+<li>Create Morph leaves the source and target objects as they are.</li>
+</ul><h3>Animation</h3><ul>
+<li>Animate 0 to 1: start frame, length, easing, hold at the target, and morph back.</li>
+<li>Morph Sequence: select any number of meshes and get one morph per pair, keyframed one after the other with a hold at each shape.</li>
+<li>Move, rotate, scale or parent the morph object while it morphs.</li>
+<li>Follow Deformation: the source and target can move while they morph. Shape keys, bones and object motion are read every frame.</li>
+</ul><h3>Transition effects</h3><p>Dissolve, Voxel, Particles, Swirl, Shell by Shell and Direction Sweep, each with a Strength slider. Every effect fades back to the plain morph at 0 and 1, so the ends stay exact.</p><h3>Apply the mapping to another mesh</h3><p>Place another mesh over the source and press Apply Mapping: it follows the same morph through a Morph Deform modifier driven by the same Factor, and keeps its own faces and materials.</p><h3>Volume, colour and glow</h3><ul>
+<li>The enclosed volume can follow the matching, or move linearly from source to target, which keeps it constant when both have the same volume.</li>
+<li>The colour moves from the source's colours to the target's. Glow lights up the parts that travel furthest.</li>
+<li><code>morph_color</code>, <code>morph_mix</code> and <code>morph_glow</code> attributes for your own shaders.</li>
+</ul><h3>Output</h3><ul>
+<li>A Geometry Nodes modifier with one Factor slider; stack other modifiers after it.</li>
+<li>Files open and render the same without the add-on, so render farms need nothing extra.</li>
+</ul><h3>Limits</h3><ul>
+<li>Volume rebuilds the surface on a grid: details smaller than a grid cell need a higher Resolution. Very thin parts with no counterpart on the other shape, such as the ears of a head that turns into a ring, draw back into the body early in the morph.</li>
+<li>The match is computed once, at the bake. After editing the source or target, or changing their vertex order, press Rebake.</li>
+</ul><h3>What you get</h3><ul>
+<li>The extension, <code>metamorphium-1.2.0.zip</code>, for Blender 4.2 to 5.3. Tested on 4.2, 4.5, 5.1, 5.2 and 5.3.</li>
+<li>A demo scene, <code>demo.blend</code>.</li>
+<li>An <a href="/metamorphium/guide.pdf">illustrated 20-page user guide</a> (PDF).</li>
+<li>12 months of updates and support by message.</li>
+</ul><p>To install: in Blender, open Edit &gt; Preferences &gt; Get Extensions, choose Install from Disk in the menu at the top right, and pick the zip.</p><p>Licence: GPL-3.0-or-later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/metamorphium/media/f80d6459.webp?v=f17007fa" src="/metamorphium/media/f80d6459.mp4?v=e6c04922" aria-label="The letters B8 turning into a monkey head and on into a ring"></video><a href="/metamorphium/media/01c94df2.webp?v=635f393f"><img src="/metamorphium/media/01c94df2.webp?v=635f393f" width="1280" height="640" alt="A cube turning into a ring in six steps" loading="lazy"></a><a href="/metamorphium/media/da7cd35c.webp?v=d46156cb"><img src="/metamorphium/media/da7cd35c.webp?v=d46156cb" width="1280" height="640" alt="A monkey head turning into a ring in six steps" loading="lazy"></a><a href="/metamorphium/media/bfc96fda.webp?v=bb042f01"><img src="/metamorphium/media/bfc96fda.webp?v=bb042f01" width="1280" height="640" alt="A ball turning into the letters B8 and then into a ring" loading="lazy"></a><a href="/metamorphium/media/3d48d45c.webp?v=0b67dac7"><img src="/metamorphium/media/3d48d45c.webp?v=0b67dac7" width="1280" height="640" alt="The panel for a new morph in Blender" loading="lazy"></a><a href="/metamorphium/media/d31fa8ca.webp?v=17b5eb08"><img src="/metamorphium/media/d31fa8ca.webp?v=17b5eb08" width="1280" height="640" alt="The settings of a finished morph with its Factor slider" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/magnets/">Magnets for Blender</a>, $9.99<p>Magnets as scene objects that shape meshes, hair, instances and attributes.</p></li><li><a href="/self-organizing/">Self-Organizing for Blender</a>, $12.99<p>Slime mould, reaction-diffusion and growth on any mesh. Nine simulations for Blender 4.2 or later.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/metamorphium">Metamorphium on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Metamorphium", "description": "Blender morph add-on for meshes with different vertex counts and topology: text into a head, a head into a ring. One slider to keyframe.", "url": "https://lazylorislabs.com/metamorphium/", "image": "https://lazylorislabs.com/metamorphium/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "12.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/metamorphium/"}}</script>
 </body>
 </html>

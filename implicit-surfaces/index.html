@@ -3,23 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implicit Surfaces: plot 3D equations as meshes in Blender</title>
+<meta name="description" content="Type an equation f(x, y, z) = 0 in Blender and get the surface as a live mesh. 529 surfaces to start from: gyroid, algebraic and minimal surfaces, knots.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/implicit-surfaces">
-<title>Implicit Surfaces</title>
-<meta name="description" content="Type an equation f(x, y, z) = 0 and get a clean mesh. For Blender 4.2 to 5.3.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/implicit-surfaces/">
+<meta property="og:title" content="Implicit Surfaces: plot 3D equations as meshes in Blender">
+<meta property="og:description" content="Type an equation f(x, y, z) = 0 in Blender and get the surface as a live mesh. 529 surfaces to start from: gyroid, algebraic and minimal surfaces, knots.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Implicit Surfaces">
-<meta property="og:description" content="Type an equation f(x, y, z) = 0 and get a clean mesh. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/implicit-surfaces/">
 <meta property="og:image" content="https://lazylorislabs.com/implicit-surfaces/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/implicit-surfaces">Implicit Surfaces on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Implicit Surfaces</h1>
+      <p>Turns an equation in x, y and z into a live mesh in Blender.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/implicit-surfaces?wanted=true">Add to cart</a>
+        <p>$12.99<span class="separator"> · </span><a href="/implicit-surfaces/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/implicit-surfaces/media/6fdd2732.webp?v=8c46f76b"><img src="/implicit-surfaces/media/6fdd2732.webp?v=8c46f76b" width="1280" height="640" alt="Ten coloured surfaces made from equations, among them a heart, a gyroid ball and a star of spikes" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Type an equation in x, y and z and get the surface as a live mesh. Change the formula, drag a parameter or keyframe it, and the mesh updates.</p><p>Write equations the way they are printed: 2xy = z(x + 1), powers with ^, products without a sign, |x|, pasted LaTeX and NumPy expressions. If something cannot be read, the panel says what and where, and the last mesh stays.</p><p>Any name in the formula other than x, y and z becomes a slider that you can keyframe and drive.</p><p>Choose Surface (the zero set), Solid (a closed mesh for printing) or Sheet (a wall of even thickness), inside a box, a sphere or your own mesh. Fit Domain sizes the box around a bounded surface.</p><p>Start from 529 surfaces in 18 categories: quadrics, tori and cyclides, nodal surfaces such as Barth's sextic and Labs' septic, singular surfaces after Herwig Hauser's gallery, minimal and periodic surfaces (gyroid, Schwarz P and D), spherical harmonics, polyhedra, knots, mechanical parts and everyday shapes. Every one is a formula you can edit.</p><p>Combine shapes in the formula with union, intersect, subtract, blend, shell and offset, or combine two surface objects with one button.</p><p>Cones and nodes meet in a point, poles leave no extra sheets, formulas with sqrt or log end where they stop being defined, and edges where two pieces meet stay sharp. Adaptive Reduction uses fewer faces on flatter areas, and Smooth Quads gives an all-quad mesh.</p><p>The result is a Geometry Nodes modifier, so saved files render without the extension. The formula is read by the extension's own parser and never run as Python code.</p><p>Includes the extension zip and an <a href="/implicit-surfaces/guide.pdf">illustrated 32-page user guide (PDF)</a>. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+
+
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="800" poster="/implicit-surfaces/media/0c6cc45e.webp?v=4a07bebe" src="/implicit-surfaces/media/0c6cc45e.mp4?v=ee6e13d5" aria-label="A surface changing as a parameter of its equation is dragged"></video><a href="/implicit-surfaces/media/e08e4099.webp?v=bf16229e"><img src="/implicit-surfaces/media/e08e4099.webp?v=bf16229e" width="1280" height="848" alt="Kummer&#x27;s quartic surface in Blender with its equation in the panel" loading="lazy"></a><a href="/implicit-surfaces/media/e78ba79e.webp?v=0d08efd4"><img src="/implicit-surfaces/media/e78ba79e.webp?v=0d08efd4" width="1280" height="848" alt="A surface from a typed equation with a slider for its parameter" loading="lazy"></a><a href="/implicit-surfaces/media/bb5fe60f.webp?v=56d92c55"><img src="/implicit-surfaces/media/bb5fe60f.webp?v=56d92c55" width="1280" height="839" alt="All 529 surfaces of the library" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/procedural-generators/">Procedural Generators for Blender</a>, $24.99<p>TPMS and strut lattices, phyllotaxis and fractals as live modifiers. Blender 4.2 to 5.3.</p></li><li><a href="/self-organizing/">Self-Organizing for Blender</a>, $12.99<p>Slime mould, reaction-diffusion and growth on any mesh. Nine simulations for Blender 4.2 or later.</p></li><li><a href="/tile-anything/">Tile Anything for Blender</a>, $15.00<p>Cover a mesh with individual solid tiles: squares, triangles, hexagons, Penrose rhombs, wallpaper patterns and hats.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/implicit-surfaces">Implicit Surfaces on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Implicit Surfaces", "description": "Type an equation f(x, y, z) = 0 in Blender and get the surface as a live mesh. 529 surfaces to start from: gyroid, algebraic and minimal surfaces, knots.", "url": "https://lazylorislabs.com/implicit-surfaces/", "image": "https://lazylorislabs.com/implicit-surfaces/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "12.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/implicit-surfaces/"}}</script>
 </body>
 </html>

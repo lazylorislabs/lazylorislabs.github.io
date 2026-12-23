@@ -253,3 +253,22 @@ footer .legal { margin-left: auto; order: 1; font-size: 14px; }
   .awake .shade, .awake .lid { animation: none; }
   .scrollx img { transition: none; }
 }
+
+/* Product pages (src/pages/product.html). */
+.tool .title h1 { font-size: clamp(38px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -0.05em; text-wrap: balance; }
+.tool .introduction img { width: 100%; }
+.tool .text { margin-top: clamp(44px, 5vw, 76px); }
+.tool .text > :first-child { margin-top: 0; }
+.tool .text h2, .tool .text h3 { margin-top: 36px; font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; }
+.tool .text ol { margin-top: 12px; padding-left: 1.3em; }
+.tool .text li + li { margin-top: 6px; }
+.tool .text code { font: .88em ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; margin-top: clamp(44px, 5vw, 76px); }
+.gallery img, .gallery video { width: 100%; height: auto; }
+.gallery video { aspect-ratio: auto; }
+.more { margin-top: clamp(44px, 5vw, 76px); padding-top: 24px; border-top: 1px solid var(--rule); }
+.more h2 { font-size: 21px; letter-spacing: -.03em; }
+.more ul { list-style: none; padding: 0; }
+.more li { margin-top: 14px; }
+.more li p { color: var(--quiet); font-size: 15px; max-width: 44em; }
+@media (max-width: 720px) { .gallery { grid-template-columns: minmax(0, 1fr); } }

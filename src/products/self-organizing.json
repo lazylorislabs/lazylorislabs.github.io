@@ -1,0 +1,58 @@
+{
+ "name": "Self-Organizing for Blender",
+ "price": 12.99,
+ "currency": "USD",
+ "summary": "Slime mould, reaction-diffusion and growth on any mesh. Nine simulations for Blender 4.2 or later.",
+ "description": "<p>Grow slime mould networks, reaction-diffusion patterns and folding surfaces on your meshes. You set the conditions, such as where the food is and how far an agent can sense, press Bake, and the structure forms frame by frame.</p><p>Physarum: thousands of agents walk over the surface of a mesh, follow the trail and lay more of it. Veins form, thicken and connect the food objects you place. Several species can avoid or follow each other. The same agents also run inside a closed mesh and give a volume you can render or turn into a mesh.</p><p>Reaction-diffusion: ten patterns, among them stripes, spots, holes, rings and spirals, on a surface or inside a closed mesh. The pattern keeps its size where the mesh gets denser or coarser. Paint where it starts and how it changes across the surface, stretch it along a direction, and draw contour lines of it as tubes.</p><p>Growth: a curve lengthens and folds into meanders, in space or on the surface of a mesh. A mesh grows new triangles and folds into ruffles. Paint where it grows faster and pin the parts that should stay.</p><p>Three more simulations run in a box or on a flat square: Particle Life with three colours that attract or repel each other, Diffusion-Limited Growth for branching trees, and Lenia, a continuous cellular automaton.</p><p>Turn a result into geometry with Displace, Network Tubes, Cut Pattern, Iso Surface and Path Tubes, or read its attributes in your own materials and Geometry Nodes. No UV map is needed unless you use an image as a map.</p><p>Live Preview runs a short sample at reduced detail while you change settings. Esc stops a bake and keeps the finished frames, and Resume goes on from there with the same result as one uninterrupted bake.</p><h3>Good to know before you buy</h3><ul>\n<li>Playing back or rendering a bake needs the extension enabled on every computer that opens the file, also on a render farm. Without it, the object stays at the frame that was saved. The two volume simulations are the exception: their bakes are OpenVDB files that Blender reads by itself.</li>\n<li>Cut Pattern deletes whole faces. The cut edges follow the faces of your mesh and look jagged on a coarse one; subdivide the mesh for smoother edges.</li>\n<li>The simulations run on the CPU and are baked before they play. Large meshes and meshes with very small or thin triangles take longer.</li>\n<li>Detail depends on the mesh: a pattern needs at least about six mesh cells per repeat, and the panel shows the number.</li>\n<li>Tight folds of a growing mesh can cut through each other. Check them before 3D printing.</li>\n<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>\n</ul><p>Includes the extension zip, a demo scene with four simulations ready to bake, and an <a href=\"/self-organizing/guide.pdf\">illustrated 31-page user guide (PDF)</a>. You can read the guide before you buy. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "c66be1f65b9d1e564bd9d0e49cb55a35",
+   "file": "c66be1f6.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "285a48d3a97310a9ac3f979c100261cc",
+   "file": "285a48d3.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "46ee8aa8eea0997225011bc3cbee3889",
+   "file": "46ee8aa8.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "f02b88bba8f2b606390d419d1e7158d5",
+   "file": "f02b88bb.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "341490338ef034d080b328abeb6b99b2",
+   "file": "34149033.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "e53ffca6ded92766e69aefbce6ea08fc",
+   "file": "e53ffca6.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "8feaa64cb45a34f06b82683ee4b4d0de",
+   "file": "8feaa64c.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  }
+ ]
+}

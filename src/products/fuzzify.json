@@ -1,0 +1,65 @@
+{
+ "name": "Fuzzify for Blender",
+ "price": 14.99,
+ "currency": "USD",
+ "summary": "Fur combed by a smooth field, with whorls and partings you place. Blender 4.2 to 5.3.",
+ "description": "<p>Grow fur on a mesh and comb it with one click. Fuzzify computes a smooth hair direction over the whole surface and grows Blender hair along it. Place whorls and partings where you want them, and solve again after a change.</p><p>The wolf in the pictures took more than one click. Its coat follows guide curves laid along the body, a length map sets where the fur is short, and a bald map keeps the eyes, nose and paw pads free.</p><h3>Direction</h3><ul>\n<li>On a closed shape like a ball the fur has to turn around some points. Fuzzify marks each of these whorls. Move them, add your own, and choose how the fur turns: outward, inward, swirl left, swirl right or any angle.</li>\n<li>Draw a curve on the surface and the fur parts along it.</li>\n<li>Paint a bald patch, for a face or a paw, and the fur around it changes with it.</li>\n<li>Comb everything one way, or let the fur follow guide curves. The magnets of our Magnets extension can steer it too.</li>\n</ul><h3>Fur</h3><ul>\n<li>20 presets with pictures, from short fur and teddy to crests, manes and partings.</li>\n<li>Length, density, lift, clump, noise, frizz, curl and strand thickness in the sidebar.</li>\n<li>The hair takes its colour from the texture of your model at every root.</li>\n<li>Vertex groups for bald areas, density and length, and an image mask. Fur under clothing can be hidden.</li>\n<li>Several layers on one mesh, and several meshes at once.</li>\n<li>The fur follows armatures and shape keys and stays combed.</li>\n</ul><h3>Wind and game export</h3><ul>\n<li>Wind, gusts, gravity and stiffness for each layer.</li>\n<li>Hair cards with UVs and up to 8 levels of detail, written as GLB files with four PNG maps for colour, alpha, normals and hair direction.</li>\n</ul><p>Files open without the extension installed, and the fur is still there.</p><h3>Limits</h3><ul>\n<li>Fuzzify makes fur. There are no hairstyles for heads and no braids.</li>\n<li>Wind and gravity have no collisions, so strong forces can push hair into the body. Blender 5.2 and later use Blender's experimental Hair Dynamics. Earlier versions bend the hair without inertia.</li>\n<li>Make Editable gives a copy as plain hair curves for sculpting. The copy no longer follows the Fuzzify settings.</li>\n<li>Hair cards are static meshes without skin weights or animation. The direction map has to be connected in your game shader.</li>\n<li>A parting follows the edges of the mesh, so a coarse mesh gives an angular line. The parting presets fit rounded shapes.</li>\n<li>Meshes split along UV seams are joined for the solve. A mesh with many cracks or loose pieces gets many small whorls; merge or remesh it first.</li>\n<li>Combing a detailed animal takes a few seconds.</li>\n<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension, <code>fuzzify-1.0.0.zip</code>.</li>\n<li>A demo scene, <code>demo.blend</code>, and a furred rat with a parting along its back, <code>rat.blend</code>.</li>\n<li>An <a href=\"/fuzzify/guide.pdf\">illustrated 43-page user guide (PDF)</a>.</li>\n</ul><p>The animals in the pictures are free models from other sites. The <a href=\"https://grab3d.com/models/animals/wolf/\">Wolf</a> is from Grab3D, licence CC0 1.0. Grab3D made it with an AI image-to-3D tool and cleaned it up in Blender. It is not included. <a href=\"https://polyhaven.com/a/street_rat\">Street Rat</a> is by Sean Buckley, Poly Haven, licence CC0 1.0, and is included as <code>rat.blend</code>.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "769c7142be808d19f9f7de4da23470b8",
+   "file": "769c7142.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "690d638650750712548a28e002146912",
+   "file": "690d6386.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "6e572dab30c8055da10ac6888869eca8",
+   "file": "6e572dab.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "02a4967191c4e661df3279722c8a6b51",
+   "file": "02a49671.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "4997e151e753c79fdd217586e9a8df4a",
+   "file": "4997e151.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "b9f017fa3468324d37dbf61ecf95b543",
+   "file": "b9f017fa.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "492f667b6dd421844fbcc9d6bfcfa80a",
+   "file": "492f667b.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "8b4a1c30f36f3fdeb115a9900a305334",
+   "file": "8b4a1c30.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

@@ -3,23 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedural Generators: gyroid lattices and fractals in Blender</title>
+<meta name="description" content="Fill a mesh with gyroid and other TPMS or strut lattices, place seeds in Fibonacci spirals and build fractals, as live modifiers in Blender.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/procedural-generators">
-<title>Procedural Generators</title>
-<meta name="description" content="TPMS and strut lattices, phyllotaxis and fractals as modifiers. For Blender 4.2 to 5.3.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/procedural-generators/">
+<meta property="og:title" content="Procedural Generators: gyroid lattices and fractals in Blender">
+<meta property="og:description" content="Fill a mesh with gyroid and other TPMS or strut lattices, place seeds in Fibonacci spirals and build fractals, as live modifiers in Blender.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Procedural Generators">
-<meta property="og:description" content="TPMS and strut lattices, phyllotaxis and fractals as modifiers. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/procedural-generators/">
 <meta property="og:image" content="https://lazylorislabs.com/procedural-generators/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/procedural-generators">Procedural Generators on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Procedural Generators</h1>
+      <p>Gyroid and strut lattices, Fibonacci spirals and fractals for Blender, as live modifiers.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/procedural-generators?wanted=true">Add to cart</a>
+        <p>$24.99<span class="separator"> · </span><a href="/procedural-generators/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/procedural-generators/media/ebf7cdad.webp?v=6b17f86f"><img src="/procedural-generators/media/ebf7cdad.webp?v=6b17f86f" width="1280" height="640" alt="A lattice cube, a gyroid ball, a golden Mandelbulb and a ball of seeds" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Fill any closed mesh, or a block, with a lattice. Place seeds, scales or spines in Fibonacci spirals on your own models. Build Mandelbulbs, Menger sponges and other fractals as closed meshes. Each one is a Geometry Nodes modifier, so every setting can be changed and keyframed afterwards.</p>
+
+<h3>Lattices</h3><ul>
+<li>32 cells: 23 minimal surfaces (gyroid, Schwarz P and D, Neovius, I-WP, Lidinoid and 17 more), 7 strut lattices (cubic, BCC, FCC, octet truss, Kelvin foam, Weaire-Phelan foam, diamond) and Voronoi foam with open or closed cells.</li>
+<li>Your own cell: type a formula such as sin(k x) cos y + sin y cos z + sin z cos x. Names such as k become sliders.</li>
+<li>Set the relative density.</li>
+<li>Or set the thickness of the wall or the strut in scene units.</li>
+<li>Grade the density from skin to core, around an object or with a painted attribute. Grade the cell size along one axis.</li>
+<li>Wrap the cells around an axis for tubes, or around a centre for balls.</li>
+<li>Add a solid skin, and drain holes at the 3D cursor for powder or resin.</li>
+<li>Measure shows volume, area, density and open edges. Make Real Copy gives a plain mesh for STL export.</li>
+</ul><h3>Phyllotaxis</h3><ul>
+<li>Axial for cones, cacti and fruit, Polar for flower heads and domes, Disc for sunflowers.</li>
+<li>Every organ gets the same area of your mesh.</li>
+<li>Use any object as the organ. Set its size from start to end, tilt it, and grow the pattern with one slider.</li>
+</ul><h3>Fractals</h3><ul><li>Mandelbulb with any power, Julia bulb, Mandelbox, quaternion Julia set, Menger sponge up to level 5 and Sierpinski tetrahedron up to level 8.</li></ul><p>28 presets are included. Files open and render the same without the extension installed.</p><h3>Limits</h3><ul>
+<li>Sheet walls are even when they are thin compared with the cell. Thick walls vary more, most of all on surfaces with fine detail.</li>
+<li>Lattices are real meshes. Many small cells or thin walls give millions of triangles and take seconds to minutes.</li>
+<li>A foam covers up to 40 cells along each axis, 36 with closed cells.</li>
+<li>Cell size changes along one axis or along the radius, and the cells stretch that way only.</li>
+<li>A modelled mesh cannot be used as a cell, and strut joints are not rounded.</li>
+<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>
+</ul><h3>What you get</h3><ul>
+<li>The extension, <code>procedural_generators-1.0.0.zip</code>.</li>
+<li>Two demo scenes, <code>demo.blend</code> and <code>lattices.blend</code>.</li>
+<li>An <a href="/procedural-generators/guide.pdf">illustrated 44-page user guide (PDF)</a>.</li>
+</ul><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/procedural-generators/media/b7445479.webp?v=4ccc6327" src="/procedural-generators/media/b7445479.mp4?v=04c38d03" aria-label="The four objects changing as their settings are animated"></video><a href="/procedural-generators/media/9a2d7d5e.webp?v=415eb665"><img src="/procedural-generators/media/9a2d7d5e.webp?v=415eb665" width="1280" height="640" alt="A strut lattice, a foam ball, a lattice cylinder and two fractals" loading="lazy"></a><a href="/procedural-generators/media/0b860f3f.webp?v=7cdfc945"><img src="/procedural-generators/media/0b860f3f.webp?v=7cdfc945" width="1280" height="640" alt="Thirty-two lattice cells" loading="lazy"></a><a href="/procedural-generators/media/c2634b95.webp?v=85468be7"><img src="/procedural-generators/media/c2634b95.webp?v=85468be7" width="1280" height="640" alt="The lattice settings of a gyroid ball in Blender" loading="lazy"></a><a href="/procedural-generators/media/9ae113e9.webp?v=627010db"><img src="/procedural-generators/media/9ae113e9.webp?v=627010db" width="1280" height="640" alt="A lattice made from a typed formula" loading="lazy"></a><a href="/procedural-generators/media/2a4275bd.webp?v=d4dfe688"><img src="/procedural-generators/media/2a4275bd.webp?v=d4dfe688" width="1280" height="640" alt="A ball filled with foam in Blender" loading="lazy"></a><a href="/procedural-generators/media/b831e750.webp?v=6b521aa3"><img src="/procedural-generators/media/b831e750.webp?v=6b521aa3" width="1280" height="640" alt="The settings for seeds in spirals" loading="lazy"></a><a href="/procedural-generators/media/3d3a1063.webp?v=49247326"><img src="/procedural-generators/media/3d3a1063.webp?v=49247326" width="1280" height="640" alt="The settings of a Mandelbulb" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/implicit-surfaces/">Implicit Surfaces for Blender</a>, $12.99<p>Type an equation in x, y and z and get the surface as a live mesh, with 529 surfaces to start from.</p></li><li><a href="/self-organizing/">Self-Organizing for Blender</a>, $12.99<p>Slime mould, reaction-diffusion and growth on any mesh. Nine simulations for Blender 4.2 or later.</p></li><li><a href="/tile-anything/">Tile Anything for Blender</a>, $15.00<p>Cover a mesh with individual solid tiles: squares, triangles, hexagons, Penrose rhombs, wallpaper patterns and hats.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/procedural-generators">Procedural Generators on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Procedural Generators", "description": "Fill a mesh with gyroid and other TPMS or strut lattices, place seeds in Fibonacci spirals and build fractals, as live modifiers in Blender.", "url": "https://lazylorislabs.com/procedural-generators/", "image": "https://lazylorislabs.com/procedural-generators/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "24.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/procedural-generators/"}}</script>
 </body>
 </html>

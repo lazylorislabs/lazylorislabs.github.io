@@ -3,23 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Organizing: reaction-diffusion and slime mould in Blender</title>
+<meta name="description" content="Blender add-on with nine growth simulations on any mesh: Physarum slime mould, reaction-diffusion, differential growth, DLA, Lenia and more.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/self-organizing">
-<title>Self-Organizing</title>
-<meta name="description" content="Slime mould, reaction-diffusion and growth on any mesh. For Blender 4.2 or later.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/self-organizing/">
+<meta property="og:title" content="Self-Organizing: reaction-diffusion and slime mould in Blender">
+<meta property="og:description" content="Blender add-on with nine growth simulations on any mesh: Physarum slime mould, reaction-diffusion, differential growth, DLA, Lenia and more.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Self-Organizing">
-<meta property="og:description" content="Slime mould, reaction-diffusion and growth on any mesh. For Blender 4.2 or later.">
 <meta property="og:url" content="https://lazylorislabs.com/self-organizing/">
 <meta property="og:image" content="https://lazylorislabs.com/self-organizing/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/self-organizing">Self-Organizing on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Self-Organizing</h1>
+      <p>Reaction-diffusion, Physarum slime mould and differential growth on any mesh in Blender.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/self-organizing?wanted=true">Add to cart</a>
+        <p>$12.99<span class="separator"> · </span><a href="/self-organizing/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/self-organizing/media/c66be1f6.webp?v=e76baf98"><img src="/self-organizing/media/c66be1f6.webp?v=e76baf98" width="1280" height="800" alt="Balls and a monkey head covered by growing patterns and folds" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Grow slime mould networks, reaction-diffusion patterns and folding surfaces on your meshes. You set the conditions, such as where the food is and how far an agent can sense, press Bake, and the structure forms frame by frame.</p><p>Physarum: thousands of agents walk over the surface of a mesh, follow the trail and lay more of it. Veins form, thicken and connect the food objects you place. Several species can avoid or follow each other. The same agents also run inside a closed mesh and give a volume you can render or turn into a mesh.</p><p>Reaction-diffusion: ten patterns, among them stripes, spots, holes, rings and spirals, on a surface or inside a closed mesh. The pattern keeps its size where the mesh gets denser or coarser. Paint where it starts and how it changes across the surface, stretch it along a direction, and draw contour lines of it as tubes.</p><p>Growth: a curve lengthens and folds into meanders, in space or on the surface of a mesh. A mesh grows new triangles and folds into ruffles. Paint where it grows faster and pin the parts that should stay.</p><p>Three more simulations run in a box or on a flat square: Particle Life with three colours that attract or repel each other, Diffusion-Limited Growth for branching trees, and Lenia, a continuous cellular automaton.</p><p>Turn a result into geometry with Displace, Network Tubes, Cut Pattern, Iso Surface and Path Tubes, or read its attributes in your own materials and Geometry Nodes. No UV map is needed unless you use an image as a map.</p><p>Live Preview runs a short sample at reduced detail while you change settings. Esc stops a bake and keeps the finished frames, and Resume goes on from there with the same result as one uninterrupted bake.</p>
+
+<h3>Good to know before you buy</h3><ul>
+<li>Playing back or rendering a bake needs the extension enabled on every computer that opens the file, also on a render farm. Without it, the object stays at the frame that was saved. The two volume simulations are the exception: their bakes are OpenVDB files that Blender reads by itself.</li>
+<li>Cut Pattern deletes whole faces. The cut edges follow the faces of your mesh and look jagged on a coarse one; subdivide the mesh for smoother edges.</li>
+<li>The simulations run on the CPU and are baked before they play. Large meshes and meshes with very small or thin triangles take longer.</li>
+<li>Detail depends on the mesh: a pattern needs at least about six mesh cells per repeat, and the panel shows the number.</li>
+<li>Tight folds of a growing mesh can cut through each other. Check them before 3D printing.</li>
+<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>
+</ul><p>Includes the extension zip, a demo scene with four simulations ready to bake, and an <a href="/self-organizing/guide.pdf">illustrated 31-page user guide (PDF)</a>. You can read the guide before you buy. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/self-organizing/media/285a48d3.webp?v=cb28715d" src="/self-organizing/media/285a48d3.mp4?v=950b35ab" aria-label="The patterns growing over time"></video><a href="/self-organizing/media/46ee8aa8.webp?v=885966ee"><img src="/self-organizing/media/46ee8aa8.webp?v=885966ee" width="1280" height="800" alt="The same scene at frames 10, 40, 75 and 120" loading="lazy"></a><a href="/self-organizing/media/f02b88bb.webp?v=a7b601ea"><img src="/self-organizing/media/f02b88bb.webp?v=a7b601ea" width="1280" height="800" alt="The nine simulations side by side, from Physarum to Lenia" loading="lazy"></a><a href="/self-organizing/media/34149033.webp?v=dd13bd3a"><img src="/self-organizing/media/34149033.webp?v=dd13bd3a" width="1280" height="800" alt="A pattern cut out of a ball with few and with many faces" loading="lazy"></a><a href="/self-organizing/media/e53ffca6.webp?v=4553a921"><img src="/self-organizing/media/e53ffca6.webp?v=4553a921" width="1280" height="800" alt="The Physarum settings in Blender" loading="lazy"></a><a href="/self-organizing/media/8feaa64c.webp?v=0b783dc6"><img src="/self-organizing/media/8feaa64c.webp?v=0b783dc6" width="1280" height="800" alt="The reaction-diffusion settings in Blender" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/procedural-generators/">Procedural Generators for Blender</a>, $24.99<p>TPMS and strut lattices, phyllotaxis and fractals as live modifiers. Blender 4.2 to 5.3.</p></li><li><a href="/implicit-surfaces/">Implicit Surfaces for Blender</a>, $12.99<p>Type an equation in x, y and z and get the surface as a live mesh, with 529 surfaces to start from.</p></li><li><a href="/tile-anything/">Tile Anything for Blender</a>, $15.00<p>Cover a mesh with individual solid tiles: squares, triangles, hexagons, Penrose rhombs, wallpaper patterns and hats.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/self-organizing">Self-Organizing on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Self-Organizing", "description": "Blender add-on with nine growth simulations on any mesh: Physarum slime mould, reaction-diffusion, differential growth, DLA, Lenia and more.", "url": "https://lazylorislabs.com/self-organizing/", "image": "https://lazylorislabs.com/self-organizing/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "12.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/self-organizing/"}}</script>
 </body>
 </html>

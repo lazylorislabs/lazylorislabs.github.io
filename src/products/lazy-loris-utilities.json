@@ -1,0 +1,100 @@
+{
+ "name": "Lazy Loris Utilities for Blender",
+ "price": 14.99,
+ "currency": "USD",
+ "summary": "Repair meshes, merge duplicate data, fit textures to the camera and queue renders. Four tools in one extension for Blender 4.2 or later.",
+ "description": "<p>Four jobs that come up in most Blender projects, in one extension: repair a broken mesh, merge duplicate materials and images, fit textures to what the camera sees, and render several files one after another. Each tool has its own panel in the Utilities tab of the sidebar.</p><p><strong>Mesh Triage</strong> finds duplicate vertices, flipped faces, inside-out parts, loose geometry, holes, faces that cut through each other, thin walls and more, and marks them in the viewport. Fix All repairs the safe ones and leaves the rest of the mesh as it was. Tolerances follow the size of the model, so a part a few millimetres wide is repaired correctly at the default settings. Make Manifold closes a mesh for 3D printing. A copy of the mesh is kept, and Restore puts it back.</p><p><strong>Twin Merge</strong> finds materials, images, node groups, lights and meshes that are equal in content, whatever they are called, and lists every group before anything changes. You choose which copy to keep. A copy with one changed value stays separate, and the report says where it differs.</p><p><strong>Render Check</strong> measures how large each texture appears in the camera across the animation and makes smaller copies of the ones with more detail than the render can show. Your original files stay, and Restore switches back to them. It also lists very dense meshes, objects hidden in the viewport that still render, heavy render subdivision and missing images.</p><p><strong>Frame Queue</strong> renders several blend files, scenes, cameras and view layers one after another in the background while you work. Finished frames are skipped, so after a crash or power cut it goes on with the first missing frame. Before it starts, it looks for missing files, a missing camera, two jobs that write the same images, unbaked simulations and too little disk space. It can start at a set time, shut the computer down at the end and send a message to Discord, Slack or ntfy.</p><h3>Good to know before you buy</h3><ul>\n<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>\n<li>Mesh Triage repairs meshes. It does not dissolve edges, turn triangles into quads or save your own presets. Make Manifold leaves parts that cut through each other as they are and counts them; joining them is a separate repair.</li>\n<li>Render Check shows a list of old and new sizes before you apply them, with no picture of the result. By default it keeps 1.5 texture pixels per rendered pixel; a lower setting saves more memory and can look softer.</li>\n<li>Frame Queue shows the remaining time once the first frames are done. It renders on one computer. Making an MP4 from the frames needs FFmpeg installed, and the video has no sound.</li>\n</ul><p>Includes the extension zip and an <a href=\"/lazy-loris-utilities/guide.pdf\">illustrated 49-page user guide (PDF)</a>. You can read the guide before you buy. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "5100f232a4c65282d553f56f09c0a34b",
+   "file": "5100f232.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "4290779003a5b8ec4af26a22af97b474",
+   "file": "42907790.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "8cbb50d35b3b85d9297d9afe3bc76b21",
+   "file": "8cbb50d3.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "7e9b830941cf9ea3be6ec5782ad3fb92",
+   "file": "7e9b8309.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "03621b48e2d26d3ff724843d4f05cbd0",
+   "file": "03621b48.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "f94ba5fe802af299e9303163169f174a",
+   "file": "f94ba5fe.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "758f1a32e51b139f76a2b33b1ab06364",
+   "file": "758f1a32.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "01e9e4d1e6ed254603fdf68204d51ecd",
+   "file": "01e9e4d1.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "0e820abdf0a4987d9ecd7a178db4d57b",
+   "file": "0e820abd.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "9e96d52088790bff009959db8edc20f7",
+   "file": "9e96d520.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "c32279d36a41c2d3a4b1cff8bebba998",
+   "file": "c32279d3.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "d6352dc3516ce628e33964db29c7a470",
+   "file": "d6352dc3.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "0ea09127711f7ee3ec3f0d89280a01a5",
+   "file": "0ea09127.webp",
+   "video": false,
+   "width": 1280,
+   "height": 800
+  }
+ ]
+}

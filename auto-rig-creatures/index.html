@@ -3,23 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Rig Creatures: rig animals in Blender in one click</title>
+<meta name="description" content="Blender auto rig add-on for animals and creatures: quadrupeds, spiders, crabs, octopuses, snakes. Skeleton, skin weights, walk cycles, FBX and glTF export.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/auto-rig-creatures">
-<title>Auto Rig Creatures</title>
-<meta name="description" content="Skeleton, skin weights and walk cycles for animal and creature meshes. For Blender 4.2 to 5.3.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/auto-rig-creatures/">
+<meta property="og:title" content="Auto Rig Creatures: rig animals in Blender in one click">
+<meta property="og:description" content="Blender auto rig add-on for animals and creatures: quadrupeds, spiders, crabs, octopuses, snakes. Skeleton, skin weights, walk cycles, FBX and glTF export.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Auto Rig Creatures">
-<meta property="og:description" content="Skeleton, skin weights and walk cycles for animal and creature meshes. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/auto-rig-creatures/">
 <meta property="og:image" content="https://lazylorislabs.com/auto-rig-creatures/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/auto-rig-creatures">Auto Rig Creatures on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Auto Rig Creatures</h1>
+      <p>One-click rigging for animals and creatures in Blender: skeleton, skin weights and walk cycles.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/auto-rig-creatures?wanted=true">Add to cart</a>
+        <p>$24.99<span class="separator"> · </span><a href="/auto-rig-creatures/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/auto-rig-creatures/media/c79f180d.webp?v=ffd6e127"><img src="/auto-rig-creatures/media/c79f180d.webp?v=ffd6e127" width="1280" height="640" alt="A wolf, a horse, a bear, a crab and a spider, half drawn as skeletons, half as finished animals" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Select a creature mesh and click Auto Rig. The skeleton is read from the shape of the mesh, so a horse gets four leg chains, a spider eight and a snake one long spine. The mesh is skinned in the same step. One more click makes the legs walk or the tail wave.</p>
+<h2>Rig an animal in Blender</h2>
+<ol>
+<li>Select the mesh in Object Mode. It can face any direction.</li>
+<li>Open the Auto Rig tab in the sidebar and click Auto Rig. The skeleton appears inside the mesh and the mesh is skinned.</li>
+<li>Click Add Gait and press Space. The legs walk in a loop.</li>
+<li>Click Export Game Rig for an FBX or glTF file.</li>
+</ol>
+<h3>Skeleton</h3><ul>
+<li>Four-legged animals, crabs, spiders and insects, octopuses, snakes and worms. There is no template to fit and no marker to place on the body.</li>
+<li>Chains are named by what they are: spine, hips, head, tail, foreleg.L, hindleg.R. Symmetric models get mirrored bones.</li>
+<li>Up and front are found from the legs, the mirror plane and the head. You can also set them by hand.</li>
+<li>Fit Thin Limbs raises the resolution when legs, antennae or tails are too thin for the default.</li>
+</ul><h3>Skin weights</h3><ul>
+<li>Weights are computed inside the body, so they do not jump across a gap.</li>
+<li>Separate Limbs lets weight pass between two legs only through the part of the body they branch from.</li>
+<li>Intersecting parts, floating details and small open seams are allowed.</li>
+<li>Four bones per vertex by default, for game engines.</li>
+<li>Bind Skin computes the same weights for an armature you made yourself. It can rebind only the selected bones and keep the rest of your weight painting.</li>
+</ul><h3>Motion</h3><ul>
+<li>Add Gait makes two, four, six or eight legs walk in a wave, alternating or bounding gait, on the spot or forward. Stride, lift, ground time and cycle length are adjustable.</li>
+<li>Add Wave moves tails, tentacles and snake bodies. Add Spline IK puts a few control bones on a curve.</li>
+<li>Switch between rotating the joints and moving a foot target without losing the pose.</li>
+<li>Rig two eyes and a hinged jaw with four markers.</li>
+<li>Match the bones of two armatures and transfer an action from one to the other.</li>
+</ul><h3>Game export</h3><ul>
+<li>FBX for Unity and Unreal, binary glTF for Godot, with one root bone.</li>
+<li>Blender reads the written file back and compares every frame before it is saved.</li>
+</ul><p>Files open and play without the extension installed. It runs on the CPU and needs no extra install.</p><h3>Limits</h3><ul>
+<li>Made for creatures. It has not been tried on human characters.</li>
+<li>The body needs thickness. A single open surface, such as a flat wing, gets no bones.</li>
+<li>Wings get bones but no flight cycle, and a fringed wing gets several separate chains. Short ears follow the head and get no bone of their own.</li>
+<li>In a strongly twisted pose the front and the chain names can come out wrong. A calm standing pose works best.</li>
+<li>Legs that nearly touch can fold at the joint when they bend. Model them with a gap between them.</li>
+<li>Walks are made for level ground. Feet do not follow uneven terrain.</li>
+<li>Eyes and jaw must be separate pieces of the mesh. There are no controls for eyelids or lips.</li>
+<li>A simple creature takes about a second, a detailed animal up to about half a minute.</li>
+<li>A snake or fish lying at an angle may need Up and Front set by hand.</li>
+<li>Exported files have been checked by reading them back in Blender. They have not been opened in Unity, Unreal or Godot.</li>
+<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>
+</ul><h3>What you get</h3><ul>
+<li>The extension, <code>auto_rigging-1.0.0.zip</code>.</li>
+<li>A demo scene with four simple creatures, <code>demo.blend</code>, and a rigged, walking rat, <code>rat.blend</code>.</li>
+<li>An <a href="/auto-rig-creatures/guide.pdf">illustrated 34-page user guide (PDF)</a>.</li>
+</ul><p>The animals in the pictures are free models from other sites. Wolf, Arabian Horse, Grizzly Bear, Crab and Giant Forest Spider are from <a href="https://grab3d.com/">Grab3D</a>, licence CC0 1.0. Grab3D made them with an AI image-to-3D tool and cleaned them up in Blender. They are not included. <a href="https://polyhaven.com/a/street_rat">Street Rat</a> is by Sean Buckley, Poly Haven, licence CC0 1.0, and is included as <code>rat.blend</code>.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/auto-rig-creatures/media/a503af9d.webp?v=a4bc8065" src="/auto-rig-creatures/media/a503af9d.mp4?v=f7debc54" aria-label="The five animals moving on their rigs"></video><a href="/auto-rig-creatures/media/364c69a3.webp?v=787e8ee1"><img src="/auto-rig-creatures/media/364c69a3.webp?v=787e8ee1" width="1280" height="640" alt="The skeletons of the wolf, horse, bear, crab and spider inside their bodies" loading="lazy"></a><a href="/auto-rig-creatures/media/d02aca0c.webp?v=6bf7c7f6"><img src="/auto-rig-creatures/media/d02aca0c.webp?v=6bf7c7f6" width="1280" height="640" alt="A horse at four moments of its walk cycle" loading="lazy"></a><a href="/auto-rig-creatures/media/f700a3a8.webp?v=99193510"><img src="/auto-rig-creatures/media/f700a3a8.webp?v=99193510" width="1280" height="640" alt="A rigged wolf in Blender with the Auto Rig panel" loading="lazy"></a><a href="/auto-rig-creatures/media/46956b6d.webp?v=28c41fe0"><img src="/auto-rig-creatures/media/46956b6d.webp?v=28c41fe0" width="1280" height="640" alt="Skeletons and skin weights of a quadruped, a spider, an octopus and a snake" loading="lazy"></a><a href="/auto-rig-creatures/media/13b44e7e.webp?v=fa736ada"><img src="/auto-rig-creatures/media/13b44e7e.webp?v=fa736ada" width="1280" height="640" alt="A tail bent with a few control bones on a curve" loading="lazy"></a><a href="/auto-rig-creatures/media/acb8133b.webp?v=5c695023"><img src="/auto-rig-creatures/media/acb8133b.webp?v=5c695023" width="1280" height="640" alt="Markers for the eyes and the jaw of a creature" loading="lazy"></a><a href="/auto-rig-creatures/media/b360db88.webp?v=320129da"><img src="/auto-rig-creatures/media/b360db88.webp?v=320129da" width="1280" height="640" alt="Matching the bones of two creatures to transfer an animation" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/fuzzify/">Fuzzify for Blender</a>, $14.99<p>Fur combed by a smooth field, with whorls and partings you place. Blender 4.2 to 5.3.</p></li><li><a href="/motion-doctor/">Motion Doctor for Blender</a>, $19.99<p>Finds errors in character animation, repairs them and reduces keys.</p></li><li><a href="/lazy-loris-game-asset-kit/">Lazy Loris Game Asset Kit</a>, $39.99<p>Five Blender tools for game assets: hidden faces, collision shapes, levels of detail, distant cards and a final check. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/auto-rig-creatures">Auto Rig Creatures on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Auto Rig Creatures", "description": "Blender auto rig add-on for animals and creatures: quadrupeds, spiders, crabs, octopuses, snakes. Skeleton, skin weights, walk cycles, FBX and glTF export.", "url": "https://lazylorislabs.com/auto-rig-creatures/", "image": "https://lazylorislabs.com/auto-rig-creatures/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "24.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/auto-rig-creatures/"}}</script>
 </body>
 </html>

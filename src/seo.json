@@ -1,0 +1,124 @@
+{
+ "motion-doctor": {
+  "title": "Motion Doctor: fix foot sliding and mocap jitter in Blender",
+  "description": "Blender add-on for motion capture cleanup. Finds sliding feet, jitter, jumps and flipped rotations, repairs them and reduces keys. Reads Mixamo bone names.",
+  "kicker": "Motion capture cleanup for Blender: repairs sliding feet, jitter and sudden jumps, and reduces keys.",
+  "how": "motion-doctor",
+  "related": ["contact", "auto-rig-creatures"],
+  "alts": ["A walking robot before and after the repair: the jagged path of its hand becomes smoother", "The same walk with noise and sliding feet, and after Fix All", "The report in Blender's sidebar, with a Jitter finding on an elbow selected", "A Foot sliding finding on the right foot of a motion capture walk", "The Motion page with the tools for root travel and loops", "A foot at five frames of a walk: below the floor before, on the floor after", "A rotation curve with 317 keys before and 62 after Reduce Keys", "A robot arm whose jagged path becomes a smooth loop", "The arm in motion, before and after smoothing"]
+ },
+ "auto-rig-creatures": {
+  "title": "Auto Rig Creatures: rig animals in Blender in one click",
+  "description": "Blender auto rig add-on for animals and creatures: quadrupeds, spiders, crabs, octopuses, snakes. Skeleton, skin weights, walk cycles, FBX and glTF export.",
+  "kicker": "One-click rigging for animals and creatures in Blender: skeleton, skin weights and walk cycles.",
+  "how": "auto-rig-creatures",
+  "related": ["fuzzify", "motion-doctor", "lazy-loris-game-asset-kit"],
+  "alts": ["A wolf, a horse, a bear, a crab and a spider, half drawn as skeletons, half as finished animals", "The five animals moving on their rigs", "The skeletons of the wolf, horse, bear, crab and spider inside their bodies", "A horse at four moments of its walk cycle", "A rigged wolf in Blender with the Auto Rig panel", "Skeletons and skin weights of a quadruped, a spider, an octopus and a snake", "A tail bent with a few control bones on a curve", "Markers for the eyes and the jaw of a creature", "Matching the bones of two creatures to transfer an animation"]
+ },
+ "lazy-loris-game-asset-kit": {
+  "title": "Game Asset Kit for Blender: LODs, colliders, impostors",
+  "description": "Five Blender add-ons for game assets: remove hidden faces, generate collision shapes and LODs, bake impostors and check the model before export.",
+  "kicker": "Game asset tools for Blender: hidden faces, collision shapes, LODs, impostors and a check before export.",
+  "how": "lazy-loris-game-asset-kit",
+  "related": ["lazy-loris-innards", "lazy-loris-clearance", "lazy-loris-ladder", "lazy-loris-facade", "lazy-loris-last-look"],
+  "alts": ["One picture for each of the five tools: Innards, Clearance, Ladder, Facade and Last Look", "The five tools at work on barrels, chests, a gate, a statue and palms", "Innards: hidden faces of a barrel, a crate and a chest marked in orange", "Clearance: a stone gate, a chair and a cannon covered by collision shapes", "Ladder: four versions of a statue with fewer and fewer triangles", "Facade: palms replaced by flat cards", "Last Look: faces with problems marked on a barrel, a crate and a chest"]
+ },
+ "contact": {
+  "title": "Contact: foot locking and hand contacts for Blender",
+  "description": "Blender add-on that locks feet to the ground and hands to props in baked character animation and motion capture, on flat floors and on stairs.",
+  "kicker": "Foot locking for Blender: keeps feet planted and hands on props in character animation.",
+  "related": ["motion-doctor", "auto-rig-creatures"],
+  "alts": ["Legs climbing stairs: the shoes cut into the steps before and stand on them after", "A shoe turning on its toe, before and after", "The toe drifts off its mark before and stays on it after", "Legs on a staircase before and after", "A figure carrying a box: the hands float beside it before and hold it after", "The Contact panel with the locks of a walk on stairs", "A foot lock on a turning shoe in Blender", "A hand locked to a box in Blender"]
+ },
+ "fuzzify": {
+  "title": "Fuzzify: fur and hair grooming add-on for Blender",
+  "description": "Grow and comb fur on any mesh in Blender with one click. The hair direction is computed over the whole surface; you place whorls and partings.",
+  "kicker": "Fur for Blender, combed in one click, with whorls and partings where you place them.",
+  "related": ["magnets", "auto-rig-creatures"],
+  "alts": ["The head and back of a wolf with combed fur", "The wolf from all sides", "The wolf with its hair directions drawn on the left half and its fur on the right", "A rat with short fur", "Nineteen fur presets shown on small balls", "Hair directions on two balls and a ring, with two whorls marked", "The wolf in Blender with the fur settings", "A ball with two whorls placed by hand in Blender"]
+ },
+ "self-organizing": {
+  "title": "Self-Organizing: reaction-diffusion and slime mould in Blender",
+  "description": "Blender add-on with nine growth simulations on any mesh: Physarum slime mould, reaction-diffusion, differential growth, DLA, Lenia and more.",
+  "kicker": "Reaction-diffusion, Physarum slime mould and differential growth on any mesh in Blender.",
+  "related": ["procedural-generators", "implicit-surfaces", "tile-anything"],
+  "alts": ["Balls and a monkey head covered by growing patterns and folds", "The patterns growing over time", "The same scene at frames 10, 40, 75 and 120", "The nine simulations side by side, from Physarum to Lenia", "A pattern cut out of a ball with few and with many faces", "The Physarum settings in Blender", "The reaction-diffusion settings in Blender"]
+ },
+ "procedural-generators": {
+  "title": "Procedural Generators: gyroid lattices and fractals in Blender",
+  "description": "Fill a mesh with gyroid and other TPMS or strut lattices, place seeds in Fibonacci spirals and build fractals, as live modifiers in Blender.",
+  "kicker": "Gyroid and strut lattices, Fibonacci spirals and fractals for Blender, as live modifiers.",
+  "related": ["implicit-surfaces", "self-organizing", "tile-anything"],
+  "alts": ["A lattice cube, a gyroid ball, a golden Mandelbulb and a ball of seeds", "The four objects changing as their settings are animated", "A strut lattice, a foam ball, a lattice cylinder and two fractals", "Thirty-two lattice cells", "The lattice settings of a gyroid ball in Blender", "A lattice made from a typed formula", "A ball filled with foam in Blender", "The settings for seeds in spirals", "The settings of a Mandelbulb"]
+ },
+ "implicit-surfaces": {
+  "title": "Implicit Surfaces: plot 3D equations as meshes in Blender",
+  "description": "Type an equation f(x, y, z) = 0 in Blender and get the surface as a live mesh. 529 surfaces to start from: gyroid, algebraic and minimal surfaces, knots.",
+  "kicker": "Turns an equation in x, y and z into a live mesh in Blender.",
+  "related": ["procedural-generators", "self-organizing", "tile-anything"],
+  "alts": ["Ten coloured surfaces made from equations, among them a heart, a gyroid ball and a star of spikes", "A surface changing as a parameter of its equation is dragged", "Kummer's quartic surface in Blender with its equation in the panel", "A surface from a typed equation with a slider for its parameter", "All 529 surfaces of the library"]
+ },
+ "magnets": {
+  "title": "Magnets: falloff and effector add-on for Blender",
+  "description": "Place magnets in a Blender scene and let them bend meshes, comb hair and move instances. Eight magnet types, built on Geometry Nodes, keyframeable.",
+  "kicker": "Magnets as effectors for Blender: they bend meshes, comb hair and move instances live.",
+  "related": ["fuzzify", "metamorphium"],
+  "alts": ["A furry ball combed by a magnet beside a sheet lifted into hills", "A field of pins raised in a ring by a magnet beside a white sheet with a shape pressed out of it"]
+ },
+ "metamorphium": {
+  "title": "Metamorphium: morph any mesh into another in Blender",
+  "description": "Blender morph add-on for meshes with different vertex counts and topology: text into a head, a head into a ring. One slider to keyframe.",
+  "kicker": "Mesh morphing for Blender, also between shapes with different topology.",
+  "related": ["magnets", "self-organizing"],
+  "alts": ["The letters B8 turning into a monkey head in four steps", "The letters B8 turning into a monkey head and on into a ring", "A cube turning into a ring in six steps", "A monkey head turning into a ring in six steps", "A ball turning into the letters B8 and then into a ring", "The panel for a new morph in Blender", "The settings of a finished morph with its Factor slider"]
+ },
+ "lazy-loris-utilities": {
+  "title": "Lazy Loris Utilities: mesh repair and render queue for Blender",
+  "description": "Four Blender tools in one add-on: repair broken meshes, merge duplicate materials and images, fit textures to the camera and queue renders.",
+  "kicker": "Mesh repair, duplicate cleanup, texture sizing and a render queue in one Blender add-on.",
+  "related": ["lazy-loris-game-asset-kit", "lazy-loris-last-look"],
+  "alts": ["The four tools: Mesh Triage, Twin Merge, Render Check and Frame Queue", "A monkey head with holes beside the repaired one", "Mesh Triage finding and repairing the holes", "Mesh Triage's list of problems on the monkey head", "Twin Merge: 28 materials, images, node groups and meshes merged into 14", "Twin Merge finding duplicates in a scene", "Twin Merge's list of duplicates", "Render Check: textures sized to what the camera sees, 512 MB down to 7 MB", "Render Check fitting the textures of a scene", "Render Check's panel with the texture sizes", "Frame Queue: a stopped queue that renders only the missing frames", "Frame Queue rendering two cameras", "Frame Queue's panel during a render"]
+ },
+ "tile-anything": {
+  "title": "Tile Anything: mosaic and Penrose tiles on meshes in Blender",
+  "description": "Cover any mesh in Blender with solid tiles, no UV map needed: squares, triangles, hexagons, Penrose rhombs, wallpaper patterns and hats.",
+  "kicker": "Turns the surface of a mesh into a mosaic of solid tiles in Blender, without a UV map.",
+  "related": ["procedural-generators", "self-organizing"],
+  "alts": ["A double frame covered with green hexagons and a ball covered with orange Penrose rhombs", "The tiled frame and ball turning", "A ball, a double frame and a ring covered with hat tiles", "Three monkey heads covered with different tiles"]
+ },
+ "lazy-loris-innards": {
+  "title": "Innards: remove hidden faces from game assets in Blender",
+  "description": "Blender add-on that finds the interior faces of a game asset nobody can see and removes them through a modifier, without touching your mesh.",
+  "kicker": "Finds and removes hidden faces in Blender through a modifier you can switch off again.",
+  "related": ["lazy-loris-game-asset-kit", "lazy-loris-ladder", "lazy-loris-clearance"],
+  "alts": ["Hidden faces of a barrel, a crate and a chest in orange, beside the finished models", "The hidden faces shown through the see-through props", "Faces marked for removal in Blender", "The props after the removal look the same", "The settings that protect parts from removal"]
+ },
+ "lazy-loris-clearance": {
+  "title": "Clearance: collision shape generator for Blender",
+  "description": "Blender collider generator for Unreal Engine, Unity and Godot naming. Fits boxes, capsules, cylinders and convex hulls and keeps doorways free.",
+  "kicker": "Collision shapes for game assets in Blender, with doorways and windows kept free.",
+  "related": ["lazy-loris-game-asset-kit", "lazy-loris-ladder", "lazy-loris-innards"],
+  "alts": ["A stone gate, a chair, a barrel and a cannon, half shown as collision shapes", "The props turning into their collision shapes", "Collision shapes of a gate with the archway free", "Places where the shapes stick out of the gate, in colour", "The export settings for the shapes"]
+ },
+ "lazy-loris-ladder": {
+  "title": "Ladder: LOD generator for Blender",
+  "description": "Generate levels of detail in Blender with names for Unity, Unreal Engine or Godot. Keeps UV seams and sharp edges and tells you when to switch.",
+  "kicker": "Builds LODs in Blender and works out from which distance each one is good enough.",
+  "related": ["lazy-loris-game-asset-kit", "lazy-loris-facade", "lazy-loris-innards"],
+  "alts": ["Four versions of a statue, two of them drawn with their triangles", "The versions of the statue at growing distance", "The triangles of a lighter version in Blender", "A map of how far the lighter version differs from the original", "The outline of the lighter version compared with the original"]
+ },
+ "lazy-loris-facade": {
+  "title": "Facade: impostor generator for Blender and Godot 4",
+  "description": "Bake trees and props into octahedral impostors in Blender: flat cards with a few triangles for the distance, with a ready shader for Godot 4.",
+  "kicker": "Bakes distant trees and props into flat cards in Blender, with a shader for Godot 4.",
+  "related": ["lazy-loris-game-asset-kit", "lazy-loris-ladder"],
+  "alts": ["Palms on the left, the cards that replace them outlined on the right", "A camera moving past palms and their cards", "The card of a tree in Blender", "The tree and its card side by side", "A test view comparing the tree and its card"]
+ },
+ "lazy-loris-last-look": {
+  "title": "Last Look: check game assets in Blender before export",
+  "description": "Blender asset checker with 68 rules for geometry, UVs, materials, rigs and names. Jumps to each problem, repairs some and writes a report.",
+  "kicker": "Checks game assets in Blender before export, takes you to each problem and writes a report.",
+  "related": ["lazy-loris-game-asset-kit", "lazy-loris-utilities"],
+  "alts": ["Faces with problems marked on a barrel, a crate and a chest, beside the finished models", "The marked faces on the turning props", "A finding selected on a hydrant in Blender", "The list of repairs to review before they are made"]
+ }
+}

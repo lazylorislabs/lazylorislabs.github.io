@@ -3,23 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzify: fur and hair grooming add-on for Blender</title>
+<meta name="description" content="Grow and comb fur on any mesh in Blender with one click. The hair direction is computed over the whole surface; you place whorls and partings.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://lazylorislabs.gumroad.com/l/fuzzify">
-<title>Fuzzify</title>
-<meta name="description" content="Fur combed by a smooth field, with whorls and partings you place. For Blender 4.2 to 5.3.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2728" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://lazylorislabs.com/fuzzify/">
+<meta property="og:title" content="Fuzzify: fur and hair grooming add-on for Blender">
+<meta property="og:description" content="Grow and comb fur on any mesh in Blender with one click. The hair direction is computed over the whole surface; you place whorls and partings.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fuzzify">
-<meta property="og:description" content="Fur combed by a smooth field, with whorls and partings you place. For Blender 4.2 to 5.3.">
 <meta property="og:url" content="https://lazylorislabs.com/fuzzify/">
 <meta property="og:image" content="https://lazylorislabs.com/fuzzify/share.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=f5875f87">
+<script src="/theme.js?v=a042990a"></script>
 </head>
-<body>
-<p><a href="https://lazylorislabs.gumroad.com/l/fuzzify">Fuzzify on Gumroad</a></p>
+<body class="plain">
+<header class="bar"><a href="/">Lazy Loris Labs</a><nav aria-label="Main"><a href="/#blender">Blender</a><a href="/#chrome">Chrome</a><a href="/impressum/">Contact</a><a href="https://gumroad.com/checkout">Cart</a><button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav></header>
+<main class="work tool">
+  <div class="introduction">
+    <div class="title">
+      <h1>Fuzzify</h1>
+      <p>Fur for Blender, combed in one click, with whorls and partings where you place them.</p>
+      <div class="go">
+        <a class="button" href="https://lazylorislabs.gumroad.com/l/fuzzify?wanted=true">Add to cart</a>
+        <p>$14.99<span class="separator"> · </span><a href="/fuzzify/guide.pdf">User guide (PDF)</a></p>
+      </div>
+    </div>
+    <a href="/fuzzify/media/769c7142.webp?v=08b4116c"><img src="/fuzzify/media/769c7142.webp?v=08b4116c" width="1280" height="640" alt="The head and back of a wolf with combed fur" fetchpriority="high"></a>
+  </div>
+  <div class="text">
+<p>Grow fur on a mesh and comb it with one click. Fuzzify computes a smooth hair direction over the whole surface and grows Blender hair along it. Place whorls and partings where you want them, and solve again after a change.</p><p>The wolf in the pictures took more than one click. Its coat follows guide curves laid along the body, a length map sets where the fur is short, and a bald map keeps the eyes, nose and paw pads free.</p>
+
+<h3>Direction</h3><ul>
+<li>On a closed shape like a ball the fur has to turn around some points. Fuzzify marks each of these whorls. Move them, add your own, and choose how the fur turns: outward, inward, swirl left, swirl right or any angle.</li>
+<li>Draw a curve on the surface and the fur parts along it.</li>
+<li>Paint a bald patch, for a face or a paw, and the fur around it changes with it.</li>
+<li>Comb everything one way, or let the fur follow guide curves. The magnets of our Magnets extension can steer it too.</li>
+</ul><h3>Fur</h3><ul>
+<li>20 presets with pictures, from short fur and teddy to crests, manes and partings.</li>
+<li>Length, density, lift, clump, noise, frizz, curl and strand thickness in the sidebar.</li>
+<li>The hair takes its colour from the texture of your model at every root.</li>
+<li>Vertex groups for bald areas, density and length, and an image mask. Fur under clothing can be hidden.</li>
+<li>Several layers on one mesh, and several meshes at once.</li>
+<li>The fur follows armatures and shape keys and stays combed.</li>
+</ul><h3>Wind and game export</h3><ul>
+<li>Wind, gusts, gravity and stiffness for each layer.</li>
+<li>Hair cards with UVs and up to 8 levels of detail, written as GLB files with four PNG maps for colour, alpha, normals and hair direction.</li>
+</ul><p>Files open without the extension installed, and the fur is still there.</p><h3>Limits</h3><ul>
+<li>Fuzzify makes fur. There are no hairstyles for heads and no braids.</li>
+<li>Wind and gravity have no collisions, so strong forces can push hair into the body. Blender 5.2 and later use Blender's experimental Hair Dynamics. Earlier versions bend the hair without inertia.</li>
+<li>Make Editable gives a copy as plain hair curves for sculpting. The copy no longer follows the Fuzzify settings.</li>
+<li>Hair cards are static meshes without skin weights or animation. The direction map has to be connected in your game shader.</li>
+<li>A parting follows the edges of the mesh, so a coarse mesh gives an angular line. The parting presets fit rounded shapes.</li>
+<li>Meshes split along UV seams are joined for the solve. A mesh with many cracks or loose pieces gets many small whorls; merge or remesh it first.</li>
+<li>Combing a detailed animal takes a few seconds.</li>
+<li>Tested on Windows and on macOS with Apple silicon. Linux has not been tested.</li>
+</ul><h3>What you get</h3><ul>
+<li>The extension, <code>fuzzify-1.0.0.zip</code>.</li>
+<li>A demo scene, <code>demo.blend</code>, and a furred rat with a parting along its back, <code>rat.blend</code>.</li>
+<li>An <a href="/fuzzify/guide.pdf">illustrated 43-page user guide (PDF)</a>.</li>
+</ul><p>The animals in the pictures are free models from other sites. The <a href="https://grab3d.com/models/animals/wolf/">Wolf</a> is from Grab3D, licence CC0 1.0. Grab3D made it with an AI image-to-3D tool and cleaned it up in Blender. It is not included. <a href="https://polyhaven.com/a/street_rat">Street Rat</a> is by Sean Buckley, Poly Haven, licence CC0 1.0, and is included as <code>rat.blend</code>.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>
+  </div>
+  <div class="gallery"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="/fuzzify/media/690d6386.webp?v=241993be" src="/fuzzify/media/690d6386.mp4?v=a3b91f12" aria-label="The wolf from all sides"></video><a href="/fuzzify/media/6e572dab.webp?v=fc92b0a6"><img src="/fuzzify/media/6e572dab.webp?v=fc92b0a6" width="1280" height="640" alt="The wolf with its hair directions drawn on the left half and its fur on the right" loading="lazy"></a><a href="/fuzzify/media/02a49671.webp?v=b936353f"><img src="/fuzzify/media/02a49671.webp?v=b936353f" width="1280" height="640" alt="A rat with short fur" loading="lazy"></a><a href="/fuzzify/media/4997e151.webp?v=8a5d9b1c"><img src="/fuzzify/media/4997e151.webp?v=8a5d9b1c" width="1280" height="640" alt="Nineteen fur presets shown on small balls" loading="lazy"></a><a href="/fuzzify/media/b9f017fa.webp?v=6ab0f4de"><img src="/fuzzify/media/b9f017fa.webp?v=6ab0f4de" width="1280" height="640" alt="Hair directions on two balls and a ring, with two whorls marked" loading="lazy"></a><a href="/fuzzify/media/492f667b.webp?v=06f06140"><img src="/fuzzify/media/492f667b.webp?v=06f06140" width="1280" height="640" alt="The wolf in Blender with the fur settings" loading="lazy"></a><a href="/fuzzify/media/8b4a1c30.webp?v=0c30d3be"><img src="/fuzzify/media/8b4a1c30.webp?v=0c30d3be" width="1280" height="640" alt="A ball with two whorls placed by hand in Blender" loading="lazy"></a></div>
+  <section class="more" aria-labelledby="more">
+    <h2 id="more">Related tools</h2>
+    <ul><li><a href="/magnets/">Magnets for Blender</a>, $9.99<p>Magnets as scene objects that shape meshes, hair, instances and attributes.</p></li><li><a href="/auto-rig-creatures/">Auto Rig Creatures for Blender</a>, $24.99<p>Skeleton, skin weights and walk cycles for animal and creature meshes. Blender 4.2 to 5.3.</p></li></ul>
+  </section>
+</main>
+<footer>
+  <p>Lazy Loris Labs, Vienna</p>
+  <p><a href="https://lazylorislabs.gumroad.com/l/fuzzify">Fuzzify on Gumroad</a></p>
+  <p class="legal"><a href="/impressum/">Impressum</a></p>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fuzzify", "description": "Grow and comb fur on any mesh in Blender with one click. The hair direction is computed over the whole surface; you place whorls and partings.", "url": "https://lazylorislabs.com/fuzzify/", "image": "https://lazylorislabs.com/fuzzify/share.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Blender 4.2 or later", "brand": {"@type": "Brand", "name": "Lazy Loris Labs"}, "offers": {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://lazylorislabs.com/fuzzify/"}}</script>
 </body>
 </html>

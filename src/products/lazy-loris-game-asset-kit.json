@@ -1,0 +1,58 @@
+{
+ "name": "Lazy Loris Game Asset Kit",
+ "price": 39.99,
+ "currency": "USD",
+ "summary": "Five Blender tools for game assets: hidden faces, collision shapes, levels of detail, distant cards and a final check. Blender 4.2 to 5.3.",
+ "description": "<p>Between a finished model and a game there are the same five jobs: remove what nobody sees, add collision, make lighter versions, replace the far-away copies and check the file. The kit has one Blender tool for each, all in one sidebar tab called Game Assets.</p><h3>Innards removes hidden geometry</h3><ul>\n<li>Finds the faces nobody can see, in one object or a whole assembly, and colours them before anything is removed.</li>\n<li>The removal is a modifier that you can switch off, take away or apply.</li>\n</ul><h3>Clearance fits collision shapes</h3><ul>\n<li>Covers a mesh with boxes, spheres, capsules, cylinders and convex hulls and keeps doorways and windows free.</li>\n<li>Exports mesh and shapes together with names for Unreal Engine, Unity or Godot.</li>\n</ul><h3>Ladder builds levels of detail</h3><ul>\n<li>Makes lighter versions of a mesh and keeps texture seams, sharp edges and material borders on their line.</li>\n<li>Shows where a level differs from the original and from which distance it fits.</li>\n</ul><h3>Facade turns distant objects into cards</h3><ul>\n<li>Photographs a tree or prop from many directions and puts the pictures on a flat card that turns to the camera.</li>\n<li>Comes with a shader and a script for Godot 4.</li>\n</ul><h3>Last Look checks before export</h3><ul>\n<li>68 rules and nine profiles for geometry, UVs, materials, rigs, names and budgets, with one click to each problem.</li>\n<li>Repairs empty and unused material slots, stray vertices, loose edges and inward faces after your review. Everything else is reported.</li>\n<li>Saves an HTML or JSON report and can start the other four tools from its panel.</li>\n</ul><h3>Limits</h3><ul>\n<li>The Godot files of Clearance and Facade and the levels of Ladder were opened in Godot 4. For Unity and Unreal Engine, Clearance and Ladder follow the naming rules of those engines, and their files were not opened there.</li>\n<li>Facade has a ready shader only for Godot 4, none for Unity or Unreal Engine.</li>\n<li>Innards, Clearance and Facade are for objects that do not deform. Ladder carries armatures over, but no shape keys.</li>\n<li>Each tool's own page and guide list its further limits.</li>\n<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>\n<li>The macOS builds have no Apple developer certificate (they are signed ad hoc). Installed through Blender's Preferences they load normally. A company Mac that allows only identified developers may refuse them.</li>\n</ul><h3>What you get</h3><ul>\n<li>Innards, Clearance, Ladder, Facade and Last Look as five separate extensions, so you can install only the ones you need.</li>\n<li>For Windows: <code>lazy_loris_innards-1.0.0-windows-x64.zip</code>, <code>lazy_loris_clearance-1.0.0-windows-x64.zip</code>, <code>lazy_loris_ladder-1.0.0-windows-x64.zip</code>, <code>lazy_loris_facade-1.0.0-windows-x64.zip</code>, <code>lazy_loris_last_look-1.0.0-windows-x64.zip</code>.</li>\n<li>For macOS: the same five files ending in <code>-macos-arm64.zip</code>.</li>\n<li>The Godot 4 shader and script for Facade, <code>lazy_loris_facade_godot-1.0.0.zip</code>.</li>\n<li>Five illustrated PDF guides: <a href=\"/lazy-loris-innards/guide.pdf\">Innards</a>, <a href=\"/lazy-loris-clearance/guide.pdf\">Clearance</a>, <a href=\"/lazy-loris-ladder/guide.pdf\">Ladder</a>, <a href=\"/lazy-loris-facade/guide.pdf\">Facade</a>, <a href=\"/lazy-loris-last-look/guide.pdf\">Last Look</a>.</li>\n<li>The source code of all five, one file ending in <code>-source.zip</code> for each.</li>\n</ul><p>The props in the pictures are free models from <a href=\"https://polyhaven.com/\">Poly Haven</a>, licence CC0 1.0, and are not included. Their authors are Rico Cilliers, James Ray Cock, Yann Kervran, Rajil Jose Macatangay, Gonçalo Felício, Jake Mobley, Jorge Camacho, Benny Weimer and Dario Barresi.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "8f45daa2ff8ac17994eae75aba4af5be",
+   "file": "8f45daa2.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "225e9cd7f081930bad0cd1450137e8ad",
+   "file": "225e9cd7.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "06e38819ce3d55f5b6cae7e38f16a3c3",
+   "file": "06e38819.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "4bf70ed20b96f394d6ff10c2eab73fb5",
+   "file": "4bf70ed2.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "eb3f9fd2fb1536d24281912a96227476",
+   "file": "eb3f9fd2.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "6eeb8a2f200701af8cd321f7046be032",
+   "file": "6eeb8a2f.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "f38b52b21ceb099bb8985581ab058985",
+   "file": "f38b52b2.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}

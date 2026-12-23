@@ -1,0 +1,44 @@
+{
+ "name": "Implicit Surfaces for Blender",
+ "price": 12.99,
+ "currency": "USD",
+ "summary": "Type an equation in x, y and z and get the surface as a live mesh, with 529 surfaces to start from.",
+ "description": "<p>Type an equation in x, y and z and get the surface as a live mesh. Change the formula, drag a parameter or keyframe it, and the mesh updates.</p><p>Write equations the way they are printed: 2xy = z(x + 1), powers with ^, products without a sign, |x|, pasted LaTeX and NumPy expressions. If something cannot be read, the panel says what and where, and the last mesh stays.</p><p>Any name in the formula other than x, y and z becomes a slider that you can keyframe and drive.</p><p>Choose Surface (the zero set), Solid (a closed mesh for printing) or Sheet (a wall of even thickness), inside a box, a sphere or your own mesh. Fit Domain sizes the box around a bounded surface.</p><p>Start from 529 surfaces in 18 categories: quadrics, tori and cyclides, nodal surfaces such as Barth's sextic and Labs' septic, singular surfaces after Herwig Hauser's gallery, minimal and periodic surfaces (gyroid, Schwarz P and D), spherical harmonics, polyhedra, knots, mechanical parts and everyday shapes. Every one is a formula you can edit.</p><p>Combine shapes in the formula with union, intersect, subtract, blend, shell and offset, or combine two surface objects with one button.</p><p>Cones and nodes meet in a point, poles leave no extra sheets, formulas with sqrt or log end where they stop being defined, and edges where two pieces meet stay sharp. Adaptive Reduction uses fewer faces on flatter areas, and Smooth Quads gives an all-quad mesh.</p><p>The result is a Geometry Nodes modifier, so saved files render without the extension. The formula is read by the extension's own parser and never run as Python code.</p><p>Includes the extension zip and an <a href=\"/implicit-surfaces/guide.pdf\">illustrated 32-page user guide (PDF)</a>. Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "6fdd273268f3936dd5cd319fccbdb9c7",
+   "file": "6fdd2732.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "0c6cc45e15273ca5b6fef1e050126608",
+   "file": "0c6cc45e.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 800
+  },
+  {
+   "id": "e08e40999c8928e071f846b8b2364c69",
+   "file": "e08e4099.webp",
+   "video": false,
+   "width": 1280,
+   "height": 848
+  },
+  {
+   "id": "e78ba79ee402fd807982827f4cde3b16",
+   "file": "e78ba79e.webp",
+   "video": false,
+   "width": 1280,
+   "height": 848
+  },
+  {
+   "id": "bb5fe60f1ac12677140e52ee2e55f762",
+   "file": "bb5fe60f.webp",
+   "video": false,
+   "width": 1280,
+   "height": 839
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "Lazy Loris Clearance: collision shape generator",
+ "price": 11.99,
+ "currency": "USD",
+ "summary": "Fits collision shapes to game assets and keeps doorways and windows passable. Blender 4.2 to 5.3.",
+ "description": "<p>A physics engine wants a few simple shapes in place of your detailed mesh. Clearance fits them for you: it covers a prop with boxes, spheres, capsules, cylinders and convex hulls, and it keeps the doorway free so that the player can still walk through.</p><h3>Fit the shapes</h3><ul>\n<li>Select one or many meshes and click Generate Colliders. Every mesh gets its own set of shapes.</li>\n<li>Clearance picks the kind and the number of shapes by itself: boxes, rotated boxes, spheres, capsules, cylinders and convex hulls.</li>\n<li>Six presets cover mobile games, standard props, high accuracy, VR, level geometry and moving objects. You can also set accuracy and the largest number of shapes yourself.</li>\n</ul><h3>Keep openings free</h3><ul>\n<li>Give the radius of what has to pass, such as a character. Clearance keeps the shapes out of the space that a ball of this size can reach from outside.</li>\n<li>Put a box into a Keep clear collection to name a space that no shape may enter.</li>\n</ul><h3>See what changed</h3><ul>\n<li>After shows the shapes over your mesh, coloured by kind.</li>\n<li>Excess marks empty space that the shapes block. Missed marks parts of the mesh that they leave out.</li>\n</ul><h3>Export</h3><ul><li>Writes the mesh and its shapes to one FBX or binary glTF file, named for Unreal Engine, Unity or Godot, or as plain FBX and glTF.</li></ul><h3>Limits</h3><ul>\n<li>The Godot export was opened in Godot 4. The Unreal Engine and Unity files follow the naming rules of those engines and were not opened there.</li>\n<li>Unity does not turn the shapes into colliders by itself. You add a Mesh Collider to each shape after import; the guide says how.</li>\n<li>The normals of the mesh have to point outward. A missing floor or back face is fine. For meshes made of thin sheets, such as a railing, the fit is rougher.</li>\n<li>Shapes are generated. There is no tool for drawing one by hand, and no physics materials.</li>\n<li>The fit works on a grid. An opening only slightly wider than your radius can close, so check it with your own character.</li>\n<li>For meshes that do not deform. Generate again after you edit the mesh.</li>\n<li>There are builds for Windows (x64) and macOS with Apple silicon. There is no Linux build and none for Intel Macs.</li>\n<li>The macOS build has no Apple developer certificate (it is signed ad hoc). Installed through Blender's Preferences it loads normally. A company Mac that allows only identified developers may refuse it.</li>\n</ul><h3>What you get</h3><ul>\n<li>The extension for Windows, <code>lazy_loris_clearance-1.0.0-windows-x64.zip</code>.</li>\n<li>The extension for macOS, <code>lazy_loris_clearance-1.0.0-macos-arm64.zip</code>.</li>\n<li>An <a href=\"/lazy-loris-clearance/guide.pdf\">illustrated 14-page user guide (PDF)</a>.</li>\n<li>The source code, <code>lazy_loris_clearance-1.0.0-source.zip</code>.</li>\n</ul><p>Clearance is also part of the Lazy Loris Game Asset Kit, together with four more tools for game assets.</p><p>The props in the pictures are free models from <a href=\"https://polyhaven.com/\">Poly Haven</a>, licence CC0 1.0, and are not included: Modular Fort 01 by Rico Cilliers, Cannon 01 by Yann Kervran and James Ray Cock, Wooden Chair 01 by Jake Mobley, Barrel 01 by Jorge Camacho.</p><p>Blender 4.2 or later. GNU General Public License, version 3 or later.</p>",
+ "media": [
+  {
+   "id": "74242fa85f5da946693746994329f26f",
+   "file": "74242fa8.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "09242dc990e9d60188c2e18ff85f4707",
+   "file": "09242dc9.mp4",
+   "video": true,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "id": "3b6b267af1caa59fdd9863623eadcbed",
+   "file": "3b6b267a.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "8c1e686ec834da3e63b19c06b6d8d660",
+   "file": "8c1e686e.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  },
+  {
+   "id": "9c339da79060d1918e23e1611621d42b",
+   "file": "9c339da7.webp",
+   "video": false,
+   "width": 1280,
+   "height": 640
+  }
+ ]
+}
