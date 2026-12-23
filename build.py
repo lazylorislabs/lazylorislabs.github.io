@@ -144,7 +144,7 @@ def product_page(slug, seo, products):
     parts = [other for other in seo["related"] if slug == "lazy-loris-game-asset-kit"]
     related = "".join(f'<li><a href="/{other}/">{html.escape(products[other]["name"])}</a>, {money(products[other])}'
                       f'<p>{html.escape(products[other]["summary"])}</p></li>' for other in seo["related"])
-    title = f"The five tools one by one, together ${sum(products[p]['price'] for p in parts):.2f}" if parts else "Related tools"
+    title = f"Bought separately, the five tools cost ${sum(products[p]['price'] for p in parts):.2f}" if parts else "Related tools"
     address = f"{SITE}/{slug}/"
     data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "description": seo["description"],
             "url": address, "image": f"{address}share.jpg", "applicationCategory": "MultimediaApplication",
