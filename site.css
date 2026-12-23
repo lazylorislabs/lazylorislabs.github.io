@@ -107,6 +107,9 @@ article .status { color: var(--quiet); margin-top: 7px; font-size: 14px; }
 .tool-index summary::-webkit-details-marker { display: none; }
 .tool-index summary::after { content: "+"; font-size: 20px; width: 14px; text-align: center; }
 .tool-index[open] summary::after { content: "−"; }
+/* The open index stands in for the tools: their pictures and captions leave, the list stays. */
+#blender:has(.tool-index[open]) > article { display: none; }
+#blender:has(.tool-index[open]) .shelf { margin-bottom: 0; }
 .tool-index summary:hover, .tool-index a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .tool-index ul { list-style: none; padding: 6px 0; }
 .tool-index a { display: inline-block; padding-block: 4px; text-decoration: none; }

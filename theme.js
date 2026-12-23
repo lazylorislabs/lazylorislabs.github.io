@@ -14,6 +14,9 @@ function show(theme) {
 show(picked());
 addEventListener("DOMContentLoaded", () => {
   show(picked());
+  // A tool picked in the index: the index closes, so its tool is on the page again when the browser goes to it.
+  const index = document.querySelector(".tool-index");
+  index?.addEventListener("click", (e) => { if (e.target.closest("a")) index.open = false; });
   document.querySelector(".theme")?.addEventListener("click", () => {
     const now = system.matches ? "dark" : "light", next = (root.dataset.theme ?? now) === "dark" ? "light" : "dark";
     const theme = next === now ? null : next;
